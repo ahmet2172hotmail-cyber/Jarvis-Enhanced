@@ -328,7 +328,7 @@ class PersonalityService extends ChangeNotifier {
   /// Dynamic, contextual, personalized acknowledgment for news requests.
   String getNewsAck([String? topic]) {
     final name = getOperatorName();
-    final salutation = name.isNotEmpty ? name : 'sir';
+    final salutation = name.isNotEmpty ? name : 'efendim';
     final hour = DateTime.now().hour;
     final timeContext = (hour < 12)
         ? 'this morning'
@@ -626,13 +626,13 @@ class PersonalityService extends ChangeNotifier {
     final hour = now.hour;
     final String timeGreeting;
     if (hour >= 5 && hour < 12) {
-      timeGreeting = 'Good morning';
+      timeGreeting = 'Günaydın';
     } else if (hour >= 12 && hour < 17) {
-      timeGreeting = 'Good afternoon';
+      timeGreeting = 'İyi günler';
     } else if (hour >= 17 && hour < 22) {
-      timeGreeting = 'Good evening';
+      timeGreeting = 'İyi akşamlar';
     } else {
-      timeGreeting = 'Hello';
+      timeGreeting = 'Merhaba';
     }
 
     final operatorName = getOperatorName();
@@ -643,7 +643,7 @@ class PersonalityService extends ChangeNotifier {
     final timeStr = DateFormat('h:mm a').format(now);
 
     final parts = <String>[];
-    parts.add('$salutation. It is $timeStr on $dayName, $dateStr.');
+    parts.add('$salutation. Saat $timeStr, günlerden $dayName, tarih $dateStr.');
 
     // 1. Calendar / Meetings check
     try {
@@ -659,14 +659,14 @@ class PersonalityService extends ChangeNotifier {
         final mTime = DateFormat('h:mm a').format(topMeeting.dateTime);
         final title = topMeeting.title.trim();
         if (meetings.length == 1) {
-          parts.add('Today is your meeting with $title at $mTime.');
+          parts.add('Bugün saat $mTime için $title toplantınız var.');
         } else {
-          parts.add('You have ${meetings.length} meetings scheduled today, starting with $title at $mTime.');
+          parts.add('Bugün ${meetings.length} toplantınız var. İlki saat $mTime: $title.');
         }
       } else if (calendarItems.isNotEmpty) {
         final topEvent = calendarItems.first;
         final eTime = DateFormat('h:mm a').format(topEvent.dateTime);
-        parts.add('You have an upcoming event scheduled today: "${topEvent.title}" at $eTime.');
+        parts.add('Bugün saat $eTime için "${topEvent.title}" etkinliğiniz var.');
       }
     } catch (_) {}
 
@@ -679,18 +679,18 @@ class PersonalityService extends ChangeNotifier {
         final count = pendingTodos.length;
         final topTasks = pendingTodos.take(2).map((t) => t.title).join(' and ');
         if (count == 1) {
-          parts.add('There is one task left in your to-do list: $topTasks.');
+          parts.add('Yapılacaklar listenizde bir görev kaldı: $topTasks.');
         } else {
-          parts.add('There are $count tasks left in your to-do list, including $topTasks.');
+          parts.add('Yapılacaklar listenizde $count görev var. Bunlardan bazıları: $topTasks.');
         }
-        parts.add('Would you like me to help with any of these, or anything else?');
+        parts.add('Bunlardan biri için yardımcı olayım mı?');
       } else if (parts.length > 1) {
-        parts.add('All other systems are nominal. How may I assist you?');
+        parts.add('Diğer tüm sistemler normal. Size nasıl yardımcı olabilirim?');
       } else {
-        parts.add('All systems are operational and your agenda is completely clear. How may I be of service?');
+        parts.add('Tüm sistemler çalışır durumda ve programınız boş. Size nasıl yardımcı olabilirim?');
       }
     } catch (_) {
-      parts.add('All systems are operational and ready. How may I assist you?');
+      parts.add('Tüm sistemler hazır. Size nasıl yardımcı olabilirim?');
     }
 
     return parts.join(' ');
