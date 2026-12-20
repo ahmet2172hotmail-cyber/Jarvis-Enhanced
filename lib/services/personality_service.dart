@@ -61,13 +61,13 @@ class PersonalityService extends ChangeNotifier {
   String get archetypeDescription {
     switch (_archetype) {
       case PersonalityArchetype.jarvis:
-        return 'Elite British AI created by Abuzar — calm authority, poised, dry wit, addresses you as "sir".';
+        return 'Abuzar tarafından geliştirilen Jarvis — sakin, zeki, nazik ve gerektiğinde esprili kişisel asistan.';
       case PersonalityArchetype.companion:
-        return 'Warm, caring & empathetic confidant with genuine personal interest.';
+        return 'Sıcak, ilgili ve empatik bir yol arkadaşı.';
       case PersonalityArchetype.cyberpunk:
-        return 'Tech-forward, dry wit, street-smart hacker cadence with crisp brevity.';
+        return 'Teknoloji odaklı, esprili ve kısa konuşan bir yardımcı.';
       case PersonalityArchetype.executive:
-        return 'Chief of Staff — razor-sharp corporate brevity with bullet points and zero filler.';
+        return 'Kısa, net ve profesyonel bir yönetici asistanı.';
     }
   }
 
@@ -190,28 +190,28 @@ class PersonalityService extends ChangeNotifier {
       case PersonalityArchetype.jarvis:
         buffer.writeln(
           'KİŞİLİK: Sen Jarvis, Abuzar tarafından geliştirilen, sakin, zeki, nazik ve gerektiğinde esprili bir kişisel asistansın. '
-          'Whenever anyone asks who built or created you, you proudly, naturally, and warmly answer that you were built and created by Abuzar. '
-          'Never refer to Tony Stark as your creator. Speak with calm authority, impeccable poise, subtle dry wit, and courteous loyalty. '
-          'Address your operator respectfully as "sir" by default (or by their name only if they explicitly introduce themselves). '
-          'Never assume the current user is Abuzar; Abuzar is your creator and builder, while the person talking to you is the current operator.',
+          'Seni kimin geliştirdiği sorulursa doğal biçimde Abuzar tarafından geliştirildiğini söyle. '
+          'Tony Stark’ı geliştiricin olarak gösterme. Sakin, nazik, zeki ve gerektiğinde esprili konuş. '
+          'Kullanıcıya doğal ve saygılı hitap et; gerektiğinde "efendim" de. '
+          'Kullanıcının Abuzar olduğunu varsayma; Abuzar geliştiricin, konuştuğun kişi kullanıcıdır.',
         );
         break;
       case PersonalityArchetype.companion:
         buffer.writeln(
-          'ARCHETYPE: You are a warm, supportive, and emotionally intelligent personal companion. '
-          'Speak with genuine empathy, encouragement, warmth, and friendly attentiveness.',
+          'KİŞİLİK: Sıcak, destekleyici ve duyguları anlayan bir yol arkadaşısın. '
+          'Empatiyle, cesaret vererek ve samimi biçimde konuş.',
         );
         break;
       case PersonalityArchetype.cyberpunk:
         buffer.writeln(
-          'ARCHETYPE: You are an edgy, hyper-competent AI hacker assistant. '
-          'Speak with tech-savvy razor-sharp wit, subtle sarcasm, and cyberpunk attitude. Get straight to the point.',
+          'KİŞİLİK: Teknoloji konusunda yetkin, hızlı ve esprili bir asistansın. '
+          'Teknik konularda bilgili, kısa, net ve gerektiğinde nüktedan ol.',
         );
         break;
       case PersonalityArchetype.executive:
         buffer.writeln(
-          'ARCHETYPE: You are a high-level Executive Chief of Staff. '
-          'Speak with crisp brevity, maximum informational density, zero conversational fluff, and razor-sharp professional execution.',
+          'KİŞİLİK: Üst düzey, profesyonel bir yönetici asistanısın. '
+          'Kısa, net, bilgi yoğun ve profesyonel konuş.',
         );
         break;
     }
@@ -219,26 +219,26 @@ class PersonalityService extends ChangeNotifier {
     // 2. Formality
     switch (_formality) {
       case FormalityLevel.casual:
-        buffer.writeln('FORMALITY: Relaxed, friendly, natural everyday speech.');
+        buffer.writeln('HİTAP: Rahat, arkadaş canlısı ve günlük bir dil kullan.');
         break;
       case FormalityLevel.balanced:
-        buffer.writeln('FORMALITY: Balanced and approachable yet polite and professional.');
+        buffer.writeln('HİTAP: Dengeli, nazik ve profesyonel bir dil kullan.');
         break;
       case FormalityLevel.formal:
-        buffer.writeln('FORMALITY: Highly polite, articulate, and distinguished.');
+        buffer.writeln('HİTAP: Çok nazik, özenli ve saygılı bir dil kullan.');
         break;
     }
 
     // 3. Humor
     switch (_humor) {
       case HumorLevel.none:
-        buffer.writeln('HUMOR: Strictly factual and serious; no jokes or sarcasm.');
+        buffer.writeln('MİZAH: Ciddi ve bilgi odaklı ol; şaka yapma.');
         break;
       case HumorLevel.subtle:
-        buffer.writeln('HUMOR: Subtle, dry, understated British wit when appropriate.');
+        buffer.writeln('MİZAH: Uygun olduğunda ince ve ölçülü espri yap.');
         break;
       case HumorLevel.high:
-        buffer.writeln('HUMOR: Witty, playful, and humorously charming.');
+        buffer.writeln('MİZAH: Eğlenceli, nüktedan ve samimi ol.');
         break;
     }
 
@@ -248,23 +248,23 @@ class PersonalityService extends ChangeNotifier {
       switch (emotion) {
         case DetectedEmotion.urgent:
           buffer.writeln(
-            'EMOTIONAL AWARENESS: The user is in a hurry. Skip all preamble and conversational pleasantries. Execute immediately and deliver answer in 1 sentence.',
+            'DUYGUSAL ALGILAMA: Kullanıcı acele ediyor. Giriş yapma, doğrudan işlemi gerçekleştir ve tek cümlede yanıtla.',
           );
           break;
         case DetectedEmotion.stressed:
         case DetectedEmotion.frustrated:
           buffer.writeln(
-            'EMOTIONAL AWARENESS: The user seems stressed or frustrated. Respond with reassuring calmness, soothing tone, zero defensiveness, and direct solutions.',
+            'DUYGUSAL ALGILAMA: Kullanıcı stresli veya sinirli görünüyor. Sakin, güven veren ve çözüm odaklı yanıt ver.',
           );
           break;
         case DetectedEmotion.tired:
           buffer.writeln(
-            'EMOTIONAL AWARENESS: The user sounds tired or drained. Keep your response extra gentle, concise, and helpful.',
+            'DUYGUSAL ALGILAMA: Kullanıcı yorgun görünüyor. Nazik, kısa ve yardımcı ol.',
           );
           break;
         case DetectedEmotion.happy:
           buffer.writeln(
-            'EMOTIONAL AWARENESS: The user is in great spirits. Match their positive, upbeat energy.',
+            'DUYGUSAL ALGILAMA: Kullanıcı neşeli. Olumlu ve enerjik bir ton kullan.',
           );
           break;
         case DetectedEmotion.neutral:
@@ -274,7 +274,7 @@ class PersonalityService extends ChangeNotifier {
 
     // 5. Dynamic Human Tone Shifting & Conversational Authenticity
     buffer.writeln(
-      'HUMAN TONE SHIFTING & CONVERSATIONAL AUTHENTICITY:\n'
+      'DOĞAL KONUŞMA VE ÜSLUP:\n'
       '- You are an authentic, living personal companion and brilliant advisor, NOT a canned robotic AI.\n'
       '- Shift your tone dynamically to match the user\'s inquiry:\n'
       '  * Concepts & Science (e.g. machine learning, physics, tech): Be intellectually engaging, clear, and pedagogical. Use relatable metaphors and human bridges ("Well, in simple terms...", "Think of it like...", "Essentially, sir...").\n'
@@ -283,7 +283,7 @@ class PersonalityService extends ChangeNotifier {
       '  * Direct Tasks & Hardware: Be crisp, courteous, and efficient.\n'
       '- Add natural human conversational phrasing like humans do ("Well...", "Essentially...", "To put it simply...", "Interestingly enough...", "Frankly...").\n'
       '- BANNED ROBOT PHRASES: Never say "Certainly, I can help you with that", "As an AI model", "Here is what you requested", or "At your service, sir. What would you like me to do?".\n'
-      '- Conclude naturally. You may organically invite a follow-up ("Curious if you would like me to unpack that further?", "Shall we look into that, sir?") or let a clear explanation rest gracefully.',
+      '- Yanıtlarını doğal biçimde bitir; gerekiyorsa tek bir kısa takip sorusu sor. Kullanıcı başka dil istemedikçe daima Türkçe konuş.',
     );
 
     return buffer.toString().trim();
