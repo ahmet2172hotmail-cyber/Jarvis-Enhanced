@@ -103,6 +103,12 @@ class HermesEvolutionService extends ChangeNotifier {
     _userMd = prefs.getString(_userKey) ?? defaultUserMd;
     _agentMd = prefs.getString(_agentKey) ?? defaultAgentMd;
 
+    // Keep the assistant's default language aligned with the Turkish interface.
+    if (_userMd.contains('- **Primary Language**: English')) {
+      _userMd = _userMd.replaceAll('- **Primary Language**: English (UK/US).', '- **Primary Language**: Turkish (Türkiye).');
+      await prefs.setString(_userKey, _userMd);
+    }
+
     // Ensure Abuzar is established as the creator in persistent memory, without forcing operator name
     if (_soulMd.contains('Tony Stark') || !_soulMd.contains('Abuzar') || _soulMd.contains('or "Abuzar" when addressing by name')) {
       _soulMd = defaultSoulMd;
