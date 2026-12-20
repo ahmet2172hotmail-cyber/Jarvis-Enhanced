@@ -185,7 +185,7 @@ void main() {
 
       expect(settings.jarvisAlwaysOn, isTrue);
       expect(settings.jarvisVoice, 'paul');
-      expect(settings.jarvisNeuralVoice, 'en-GB-RyanNeural');
+      expect(settings.jarvisNeuralVoice, 'tr-TR-AhmetNeural');
       expect(settings.useNeuralVoice, isTrue);
       expect(settings.jarvisWorkflowsEnabled, isTrue);
 
