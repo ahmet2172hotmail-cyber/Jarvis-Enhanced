@@ -114,8 +114,8 @@ void main() {
     await tester.pumpWidget(const PrivateAgentApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Meet Valeria'), findsOneWidget);
-    expect(find.text('Continue'), findsOneWidget);
+    expect(find.text('Jarvis ile tanışın'), findsOneWidget);
+    expect(find.text('Devam et'), findsOneWidget);
   });
 
   testWidgets('custom Ollama model survives unrelated settings changes', (
@@ -150,18 +150,18 @@ void main() {
     expect(modelField.controller!.text, 'qwen2.5:7b');
 
     // Saving persists the custom model, not the default.
-    await tester.tap(find.text('Save changes'));
+    await tester.tap(find.text('Değişiklikleri kaydet'));
     await tester.pumpAndSettle();
     expect(settings.model, 'qwen2.5:7b');
   });
 
-  group('VALERIA & Hermes Workflow tests', () {
+  group('JARVIS & Hermes Workflow tests', () {
     test('WorkflowService matches study, sleep, and cinema protocols', () async {
       SharedPreferences.setMockInitialValues({});
       final workflows = WorkflowService.instance;
       await workflows.init();
 
-      final studyMatch = workflows.findMatch('Valeria I have to study for exams');
+      final studyMatch = workflows.findMatch('Jarvis I have to study for exams');
       expect(studyMatch, isNotNull);
       expect(studyMatch!.id, 'study');
       expect(studyMatch.brightness, 0.45);
@@ -178,7 +178,7 @@ void main() {
       expect(cinemaMatch.volume, 0.70);
     });
 
-    test('SettingsService persists VALERIA configuration', () async {
+    test('SettingsService persists JARVIS configuration', () async {
       SharedPreferences.setMockInitialValues({});
       final settings = SettingsService.instance;
       await settings.init();
@@ -208,11 +208,11 @@ void main() {
       expect(dt.contains(DateTime.now().year.toString()), isTrue);
     });
 
-    test('VoiceService sanitizes Valeria into natural spoken Valeria', () {
+    test('VoiceService sanitizes Jarvis into natural spoken Jarvis', () {
       final voice = VoiceService.instance;
-      expect(voice.sanitizeForSpeech('I am J.A.R.V.I.S., sir.'), 'I am Valeria, sir.');
-      expect(voice.sanitizeForSpeech('Hello J.A.R.V.I.S'), 'Hello Valeria');
-      expect(voice.sanitizeForSpeech('Welcome to JARVIS mode'), 'Welcome to Valeria mode');
+      expect(voice.sanitizeForSpeech('I am J.A.R.V.I.S., sir.'), 'I am Jarvis, sir.');
+      expect(voice.sanitizeForSpeech('Hello J.A.R.V.I.S'), 'Hello Jarvis');
+      expect(voice.sanitizeForSpeech('Welcome to JARVIS mode'), 'Welcome to Jarvis mode');
     });
   });
 }
