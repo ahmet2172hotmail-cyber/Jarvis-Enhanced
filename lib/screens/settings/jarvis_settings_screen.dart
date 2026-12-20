@@ -6,7 +6,7 @@ import '../../services/app_usage_service.dart';
 import '../../services/commute_traffic_service.dart';
 import '../../services/conversational_memory_service.dart';
 import '../../services/hermes_evolution_service.dart';
-import '../../services/valeria_service.dart';
+import '../../services/jarvis_service.dart';
 import '../../services/macro_recorder_service.dart';
 import '../../services/personality_service.dart';
 import '../../services/phone_storage_service.dart';
