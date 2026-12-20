@@ -41,10 +41,10 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('App Permissions'),
+        title: const Text('Uygulama izinleri'),
         actions: [
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: 'Yenile',
             icon: const Icon(Icons.refresh_rounded),
             onPressed: () => _service.refresh(),
           ),
@@ -130,13 +130,13 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                           Expanded(
                             child: FilledButton.icon(
                               icon: const Icon(Icons.done_all_rounded, size: 18),
-                              label: const Text('Grant Core Permissions'),
+                              label: const Text('Gerekli izinleri ver'),
                               onPressed: () async {
                                 await _service.requestAllCorePermissions();
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
-                                      content: Text('Permissions requested'),
+                                      content: Text('İzinler istendi'),
                                       duration: Duration(seconds: 2),
                                     ),
                                   );
@@ -181,7 +181,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 icon: const Icon(Icons.settings_outlined, size: 18),
-                label: const Text('Open System App Settings'),
+                label: const Text('Telefon uygulama ayarlarını aç'),
                 onPressed: () => _service.openAppInfo(),
               ),
             ],
