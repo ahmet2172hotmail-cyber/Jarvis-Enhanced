@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../models/task_history_entry.dart';
 import '../../services/calendar_reminder_service.dart';
-import '../../services/jarvis_service.dart';
+import '../../services/valeria_service.dart';
 import '../../services/notes_knowledge_service.dart';
 import '../../services/proactive_agent_service.dart';
 import '../../services/screen_automation_service.dart' hide Size;
@@ -17,7 +17,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/brain_dump_dialog.dart';
 import '../../widgets/chat_bubble.dart';
 import '../../widgets/glass_widgets.dart';
-import '../../widgets/jarvis_hud_widget.dart';
+import '../../widgets/valeria_hud_widget.dart';
 import '../../widgets/liquid_glass_mode_switcher.dart';
 import '../../widgets/status_chip.dart';
 import '../sessions/session_detail_screen.dart';
@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _executor.addListener(_onExecutorUpdate);
     _mode = SettingsService.instance.appMode;
 
-    // Connect Google Assistant style wake-word trigger to auto-switch into JARVIS HUD
+    // Connect Google Assistant style wake-word trigger to auto-switch into VALERIA HUD
     JarvisService.instance.onWakeWordTriggered = () {
       if (mounted && _mode != AppMode.jarvis) {
         setState(() => _mode = AppMode.jarvis);
@@ -673,7 +673,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             '“Play Closer on YouTube”\n'
                             '“Open Settings and show storage info”'
                       : 'Ask anything — questions, ideas, coding, or writing.\n'
-                            'Switch to Agent or JARVIS mode for autonomous device control.',
+                            'Switch to Agent or VALERIA mode for autonomous device control.',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
@@ -842,7 +842,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// Agent / Chat / JARVIS mode switcher with Liquid Glass UI.
+  /// Agent / Chat / VALERIA mode switcher with Liquid Glass UI.
   Widget _modeSwitcher(ThemeData theme) {
     return LiquidGlassModeSwitcher(
       selectedMode: _mode,
