@@ -1531,7 +1531,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           if (mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('Codified "${skill?.goal}" into AGENT.md!'),
+                                content: Text('"${skill?.goal}" görevi AGENT.md dosyasına kaydedildi!'),
                                 behavior: SnackBarBehavior.floating,
                               ),
                             );
@@ -1663,7 +1663,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('İptal'),
           ),
           FilledButton.icon(
             icon: const Icon(Icons.fiber_manual_record, size: 16),
@@ -2460,7 +2460,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: const Text('İptal'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -2892,7 +2892,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: const Text('İptal'),
           ),
           FilledButton(
             onPressed: () async {
@@ -3041,7 +3041,7 @@ class _HermesMarkdownEditorSheetState
                       if (context.mounted) {
                         Navigator.of(context).pop();
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Reset ${widget.fileName} to default template')),
+                          SnackBar(content: Text('${widget.fileName} varsayılan şablona döndürüldü')),
                         );
                       }
                     },
