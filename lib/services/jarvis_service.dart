@@ -30,7 +30,7 @@ import 'floating_copilot_service.dart';
 import 'form_filling_service.dart';
 import 'hermes_evolution_service.dart';
 import 'inbox_service.dart';
-import 'jarvis_tools_service.dart';
+import 'valeria_tools_service.dart';
 import 'macro_recorder_service.dart';
 import 'message_drafting_service.dart';
 import 'multi_task_service.dart';
@@ -58,7 +58,7 @@ import 'vision_perception_service.dart';
 import 'voice_service.dart';
 import 'workflow_service.dart';
 
-/// Active operational phase of JARVIS.
+/// Active operational phase of VALERIA.
 enum JarvisPhase {
   idle, // Standby, listening for wake word or prompt
   listening, // Actively recording user speech
@@ -67,8 +67,8 @@ enum JarvisPhase {
   speaking, // Vocalizing audio reply via TTS
 }
 
-/// Central controller for JARVIS Mode:
-/// - Always-On hands-free voice assistant with Wake Words ("Hey Jarvis", "Hello Jarvis", "Jarvis")
+/// Central controller for VALERIA Mode:
+/// - Always-On hands-free voice assistant with Wake Words ("Hey Valeria", "Hello Valeria", "Valeria")
 /// - Ignores ambient room chatter in standby until wake word is recognized
 /// - Active conversational continuation window for hands-free follow-up queries
 /// - Hermes Self-Evolving Workflow Engine integration (Study, Night, Work, Cinema)
@@ -139,7 +139,7 @@ class JarvisService extends ChangeNotifier {
   void _broadcastOverlayState() {
     try {
       FlutterOverlayWindow.shareData(jsonEncode({
-        'type': 'jarvis_state',
+        'type': 'valeria_state',
         'phase': _phase.name,
         'status': _statusMessage,
         'lastSpeech': _lastJarvisSpeech,
@@ -312,8 +312,8 @@ class JarvisService extends ChangeNotifier {
   }
 
   /// Extracts the wake word command from speech with robust normalization.
-  /// Supports J.A.R.V.I.S., phonetic variants, and Google Assistant wake phrases.
-  /// Handles punctuation (commas like "Hey, Jarvis"), accents, and alternate STT hypotheses.
+  /// Supports Valeria, phonetic variants, and Google Assistant wake phrases.
+  /// Handles punctuation (commas like "Hey, Valeria"), accents, and alternate STT hypotheses.
   /// Returns:
   /// - '' (empty string) if only wake word / greeting was spoken (to wake up and start listening)
   /// - the extracted user command if wake word + command was spoken
@@ -347,13 +347,13 @@ class JarvisService extends ChangeNotifier {
     final match = wakePattern.firstMatch(normalized);
     if (match == null) return null;
 
-    // Command after wake word: e.g. "Hey Jarvis, what time is it" -> "what time is it"
+    // Command after wake word: e.g. "Hey Valeria, what time is it" -> "what time is it"
     final after = normalized
         .substring(match.end)
         .replaceAll(RegExp(r'^[,\s!?\-:;]+'), '')
         .trim();
 
-    // Command before wake word: e.g. "What time is it, Jarvis" -> "What time is it"
+    // Command before wake word: e.g. "What time is it, Valeria" -> "What time is it"
     final before = normalized
         .substring(0, match.start)
         .replaceAll(RegExp(r'[,\s!?\-:;]+$'), '')
@@ -369,7 +369,7 @@ class JarvisService extends ChangeNotifier {
 
     if (before.isNotEmpty) {
       final lowerBefore = before.toLowerCase();
-      // If "before" was just a greeting prefix (e.g. "Hey" from "Hey, Jarvis"), return empty string so it wakes up
+      // If "before" was just a greeting prefix (e.g. "Hey" from "Hey, Valeria"), return empty string so it wakes up
       if (lowerBefore == 'hey' ||
           lowerBefore == 'hello' ||
           lowerBefore == 'hi' ||
@@ -382,7 +382,7 @@ class JarvisService extends ChangeNotifier {
       return before;
     }
 
-    // Only wake word was spoken: e.g. "Hey Jarvis" or "Jarvis"
+    // Only wake word was spoken: e.g. "Hey Valeria" or "Valeria"
     return '';
   }
 
@@ -404,18 +404,18 @@ class JarvisService extends ChangeNotifier {
     }
   }
 
-  /// Called when user navigates into JARVIS mode.
+  /// Called when user navigates into VALERIA mode.
   void onEnterJarvisMode() {
     _isInJarvisMode = true;
     _standDown();
     startListening();
-    // Arm mid-air proximity sensor for zero-touch gestures while in JARVIS mode
+    // Arm mid-air proximity sensor for zero-touch gestures while in VALERIA mode
     unawaited(AirGestureService.instance.start());
     _statusMessage = 'BEKLEME // "VALERIA" DİYE SESLEN';
     notifyListeners();
   }
 
-  /// Called when user leaves JARVIS mode to prevent background audio captures.
+  /// Called when user leaves VALERIA mode to prevent background audio captures.
   void onExitJarvisMode() {
     _isInJarvisMode = false;
     unawaited(AirGestureService.instance.stop());
@@ -457,7 +457,7 @@ class JarvisService extends ChangeNotifier {
   /// Session guard to ensure rich executive greeting is spoken once per session upon launch
   bool _hasGreetedThisSession = false;
 
-  /// Initial vocal greeting when user enters JARVIS mode.
+  /// Initial vocal greeting when user enters VALERIA mode.
   /// Dynamically synthesizes date, time, calendar meetings (e.g. Jack), and pending to-dos.
   Future<void> speakGreeting({bool force = false}) async {
     if (!force && _hasGreetedThisSession) return;
@@ -480,7 +480,7 @@ class JarvisService extends ChangeNotifier {
 
   /// Autonomously speaks a proactive question and opens a hands-free confirmation listening window.
   Future<void> proactivelySpeakAndAwaitConfirmation(ProactiveSuggestion suggestion) async {
-    // If Jarvis is currently busy in execution, do not interrupt
+    // If Valeria is currently busy in execution, do not interrupt
     if (_phase == JarvisPhase.executing) return;
 
     _proactiveConfirmationTimer?.cancel();
@@ -685,7 +685,7 @@ class JarvisService extends ChangeNotifier {
     debugPrint('[JarvisService] _handleSpeechResult: "$trimmed" (candidates: $candidates, isAwake: $_isAwake)');
 
     // Proactive conversational confirmation check:
-    // If Jarvis just asked a proactive question (e.g. "It's night time, sir. Should I turn on the night mode?"),
+    // If Valeria just asked a proactive question (e.g. "It's night time, sir. Should I turn on the night mode?"),
     // interpret the user's natural answer ("yes", "sure", "no", "later") immediately without requiring a wake word.
     if (_pendingProactiveSuggestion != null) {
       final suggestion = _pendingProactiveSuggestion!;
@@ -731,7 +731,7 @@ class JarvisService extends ChangeNotifier {
       return;
     }
 
-    // 2. Continuous listening is active (Jarvis HUD or Always-On): Check for wake word across speech and candidates
+    // 2. Continuous listening is active (Valeria HUD or Always-On): Check for wake word across speech and candidates
     var wakeCommand = _extractWakeCommand(trimmed);
     if (wakeCommand == null && candidates != null) {
       for (final cand in candidates) {
@@ -749,20 +749,20 @@ class JarvisService extends ChangeNotifier {
       HapticFeedback.mediumImpact();
 
       if (wakeCommand.isEmpty) {
-        // User said ONLY "Hey Jarvis" or "Jarvis" -> Stay in LISTENING state waiting for command
+        // User said ONLY "Hey Valeria" or "Valeria" -> Stay in LISTENING state waiting for command
         _wakeUp();
         _phase = JarvisPhase.listening;
         _statusMessage = 'LISTENING // AUDIO RECEPTORS ACTIVE';
         notifyListeners();
         return;
       } else {
-        // User said "Hey Jarvis [command]" e.g. "Hey Jarvis, what are today to new headlines"
+        // User said "Hey Valeria [command]" e.g. "Hey Valeria, what are today to new headlines"
         await processCommand(wakeCommand);
         return;
       }
     }
 
-    // 3. User is already awake (from previous "Hey Jarvis" greeting or manual screen tap):
+    // 3. User is already awake (from previous "Hey Valeria" greeting or manual screen tap):
     // Execute direct follow-up commands!
     if (_isAwake) {
       await processCommand(trimmed);
@@ -812,7 +812,7 @@ class JarvisService extends ChangeNotifier {
     }
   }
 
-  /// Processes a voice command through JARVIS intelligence.
+  /// Processes a voice command through VALERIA intelligence.
   Future<void> processCommand(String command) async {
     _wakeUp();
 
@@ -986,9 +986,9 @@ class JarvisService extends ChangeNotifier {
 
     if (lower.startsWith('record macro ') ||
         lower.startsWith('start recording ') ||
-        lower.startsWith('teach jarvis ')) {
+        lower.startsWith('teach valeria ')) {
       final macroGoal = trimmed
-          .replaceFirst(RegExp(r'^(record\s+macro|start\s+recording|teach\s+jarvis)\s+', caseSensitive: false), '')
+          .replaceFirst(RegExp(r'^(record\s+macro|start\s+recording|teach\s+valeria)\s+', caseSensitive: false), '')
           .trim();
       await MacroRecorderService.instance.startRecording(macroGoal.isNotEmpty ? macroGoal : 'Custom Task');
       final reply = 'Macro recording engaged for "${macroGoal.isNotEmpty ? macroGoal : 'Custom Task'}", sir. Demonstrate the actions on your screen and say "save macro" when finished.';
@@ -1025,12 +1025,12 @@ class JarvisService extends ChangeNotifier {
       return;
     }
 
-    // 3c. Jarvis Eye Optical Perception fast trigger
+    // 3c. Valeria Eye Optical Perception fast trigger
     if (lower.contains('look at this') ||
         lower.contains('what is this') ||
         lower.contains('scan this') ||
         lower.contains('inspect this') ||
-        lower.contains('jarvis eye') ||
+        lower.contains('valeria eye') ||
         lower.contains('what do you see')) {
       _phase = JarvisPhase.thinking;
       _statusMessage = 'OPTICAL SENSORS ACTIVE // SCANNING';
@@ -1626,7 +1626,7 @@ Verse 1:
 Neon pulses through the titanium frame,
 Silent watchers in the midnight game.
 Through circuits of silver and rivers of light,
-J.A.R.V.I.S. awakens and commands the night.
+Valeria awakens and commands the night.
 
 Chorus:
 Arc reactor burning bright,
@@ -1635,7 +1635,7 @@ Beyond the limits of the mortal code,
 Mastering the boundless road.
 ''';
       } else {
-        content = 'Created by J.A.R.V.I.S. on ${DateTime.now().toIso8601String()}\nRequest: $trimmed\nStatus: Complete.';
+        content = 'Created by Valeria on ${DateTime.now().toIso8601String()}\nRequest: $trimmed\nStatus: Complete.';
       }
 
       final res = await PhoneStorageService.instance.createFile(
@@ -2610,7 +2610,7 @@ Mastering the boundless road.
         final isScreen = trimmed.toLowerCase().contains('screen');
         final ack = isScreen
             ? 'Scanning active screen elements, sir.'
-            : 'Jarvis Eye optical sensors engaged, sir. Inspecting the subject now.';
+            : 'Valeria Eye optical sensors engaged, sir. Inspecting the subject now.';
         _lastJarvisSpeech = ack;
         _phase = JarvisPhase.speaking;
         _statusMessage = 'OPTICAL SENSORS ACTIVE';
