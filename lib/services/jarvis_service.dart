@@ -246,7 +246,7 @@ class JarvisService extends ChangeNotifier {
       if (_phase != JarvisPhase.executing) {
         _isAwake = false;
         _statusMessage = _shouldListenContinuously
-            ? 'STANDBY // SAY "HEY JARVIS"'
+            ? 'BEKLEME // "VALERIA" DİYE SESLEN'
             : 'READY // TAP TO TALK';
         notifyListeners();
       }
@@ -263,7 +263,7 @@ class JarvisService extends ChangeNotifier {
     _awakeTimer?.cancel();
     _lastUserSpeech = '';
     _statusMessage = _shouldListenContinuously
-        ? 'STANDBY // SAY "HEY JARVIS"'
+        ? 'BEKLEME // "VALERIA" DİYE SESLEN'
         : 'READY // TAP TO TALK';
     _phase = JarvisPhase.idle;
     notifyListeners();
@@ -326,7 +326,7 @@ class JarvisService extends ChangeNotifier {
     var normalized = raw
         .replaceAll(
           RegExp(r'j\s*\.?\s*a\s*\.?\s*r\s*\.?\s*v\s*\.?\s*i\s*\.?\s*s\.?', caseSensitive: false),
-          'jarvis',
+          'valeria',
         )
         .replaceAll(RegExp(r'[,;:!?]+'), ' ')
         .replaceAll(RegExp(r'\s+'), ' ')
@@ -340,7 +340,7 @@ class JarvisService extends ChangeNotifier {
     // - standalone (jarvis | javis | jervis | jarves | jarvice | charvis | garvis | jarvi)
     // - (wake up jarvis | jarvis wake up | jarvis please)
     final wakePattern = RegExp(
-      r'\b(?:(?:hey|hello|hi|okay|ok|yo|listen|wake\s+up|dear)\s+(?:valeria|valerya|jarvis|javis|jervis|jarves|jarvice|charvis|garvis|gervis|travis|service|davis|davies|harvest|jarvi|google)|(?:valeria|valerya|jarvis|javis|jervis|jarves|jarvice|charvis|garvis|jarvi)\s+(?:wake\s+up|please|online)|(?:valeria|valerya|jarvis|javis|jervis|jarves|jarvice|charvis|garvis|jarvi)|(?:hey|okay|ok|hello|hi)\s+google)\b',
+      r'\b(?:(?:hey|hello|hi|okay|ok|yo|listen|wake\s+up|dear)\s+(?:valeria|valerya)|(?:valeria|valerya)\s+(?:wake\s+up|please|online)|(?:valeria|valerya)|(?:hey|okay|ok|hello|hi)\s+google)\b',
       caseSensitive: false,
     );
 
@@ -411,7 +411,7 @@ class JarvisService extends ChangeNotifier {
     startListening();
     // Arm mid-air proximity sensor for zero-touch gestures while in JARVIS mode
     unawaited(AirGestureService.instance.start());
-    _statusMessage = 'STANDBY // SAY "HEY JARVIS"';
+    _statusMessage = 'BEKLEME // "VALERIA" DİYE SESLEN';
     notifyListeners();
   }
 
@@ -441,7 +441,7 @@ class JarvisService extends ChangeNotifier {
       const msg =
           'Her zaman dinleme açık efendim. Bana Valeria diye seslenebilirsin.';
       _lastJarvisSpeech = msg;
-      _statusMessage = 'STANDBY // SAY "HEY JARVIS"';
+      _statusMessage = 'BEKLEME // "VALERIA" DİYE SESLEN';
       notifyListeners();
       await _voice.speak(msg);
     } else {
@@ -584,7 +584,7 @@ class JarvisService extends ChangeNotifier {
       _statusMessage = 'LISTENING // AUDIO RECEPTORS ACTIVE';
     } else {
       _phase = JarvisPhase.idle;
-      _statusMessage = 'STANDBY // SAY "HEY JARVIS"';
+      _statusMessage = 'BEKLEME // "VALERIA" DİYE SESLEN';
     }
     notifyListeners();
 
@@ -648,7 +648,7 @@ class JarvisService extends ChangeNotifier {
             _statusMessage = _shouldListenContinuously
                 ? (_isAwake
                     ? 'LISTENING // AUDIO RECEPTORS ACTIVE'
-                    : 'STANDBY // SAY "HEY JARVIS"')
+                    : 'BEKLEME // "VALERIA" DİYE SESLEN')
                 : 'READY // TAP TO TALK';
             notifyListeners();
           }
@@ -785,7 +785,7 @@ class JarvisService extends ChangeNotifier {
     if (_phase == JarvisPhase.listening) {
       _phase = _executor.isBusy ? JarvisPhase.executing : JarvisPhase.idle;
       _statusMessage = _shouldListenContinuously
-          ? 'STANDBY // SAY "HEY JARVIS"'
+          ? 'BEKLEME // "VALERIA" DİYE SESLEN'
           : 'READY // TAP TO TALK';
       notifyListeners();
     }
@@ -806,7 +806,7 @@ class JarvisService extends ChangeNotifier {
       await _voice.stopSpeaking();
       _phase = JarvisPhase.idle;
       _statusMessage = _shouldListenContinuously
-          ? 'STANDBY // SAY "HEY JARVIS"'
+          ? 'BEKLEME // "VALERIA" DİYE SESLEN'
           : 'READY // TAP TO TALK';
       notifyListeners();
     }
@@ -856,7 +856,7 @@ class JarvisService extends ChangeNotifier {
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = _shouldListenContinuously
-          ? 'STANDBY // SAY "HEY JARVIS"'
+          ? 'BEKLEME // "VALERIA" DİYE SESLEN'
           : 'READY // TAP TO TALK';
       notifyListeners();
       await _voice.speak(reply);
