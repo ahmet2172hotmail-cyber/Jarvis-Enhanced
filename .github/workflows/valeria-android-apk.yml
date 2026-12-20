@@ -40,10 +40,10 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
-      - name: Upload Valeria APK
+      - name: Upload Jarvis APK
         uses: actions/upload-artifact@v4
         with:
-          name: valeria-android-apk
+          name: jarvis-android-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
