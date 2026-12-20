@@ -178,9 +178,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       theme,
       icon: Icons.shield_outlined,
       title: 'Jarvis ile tanışın',
-      subtitle: 'Yeni nesil kişisel yapay zekâ yardımcınız ve telefon asistanınız. '
-          'Voice-first intelligence, mid-air air gestures, live charging telemetry, '
-          'and autonomous device automation.',
+      subtitle: 'Yeni nesil kişisel yapay zekâ yardımcınız ve telefon asistanınız. Sesli komutları anlar, temassız hareketleri destekler ve telefon işlemlerini otomatikleştirir.',
       children: [
         _featureRow(
           theme,
@@ -324,9 +322,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         ),
         const SizedBox(height: 16),
         Text(
-          'On Android 13 and newer you may need to open App Info → ⋮ menu → '
-          '"Allow restricted settings" first, then enable "PrivateAgent '
-          'Screen Control" under Accessibility → Downloaded apps.',
+          'Android 13 ve üzeri sürümlerde önce Uygulama Bilgileri → ⋮ menüsü → "Kısıtlanmış ayarlara izin ver" seçeneğini açmanız, ardından Erişilebilirlik → İndirilen uygulamalar bölümünden Jarvis Ekran Kontrolü’nü etkinleştirmeniz gerekebilir.',
           style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant, height: 1.5),
         ),
@@ -361,9 +357,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              'Ollama runs fully on your machine — no API key needed. '
-              'Start it with OLLAMA_HOST=0.0.0.0 ollama serve, then use '
-              'adb reverse tcp:11434 tcp:11434 so the phone can reach it.',
+              'Ollama tamamen kendi cihazınızda çalışır ve API anahtarı gerektirmez. Bilgisayarınızda Ollama sunucusunu başlatıp telefonunuzdan erişilebilir hâle getirmeniz gerekir.',
               style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant, height: 1.5),
             ),
@@ -380,8 +374,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         ),
         const SizedBox(height: 12),
         Text(
-          'Anahtar yalnızca bu cihazda saklanır. Modeli daha sonra değiştirebilirsiniz '
-          'later (default: ${_settings.model}).',
+          'Anahtar yalnızca bu cihazda saklanır. Varsayılan model: ${_settings.model}. Modeli daha sonra değiştirebilirsiniz.',
           style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant, height: 1.5),
         ),
