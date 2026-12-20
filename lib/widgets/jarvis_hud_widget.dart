@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/air_gesture_service.dart';
-import '../services/valeria_service.dart';
+import '../services/jarvis_service.dart';
 import '../services/macro_recorder_service.dart';
 import '../services/proactive_agent_service.dart';
 import '../services/settings_service.dart';
@@ -860,7 +860,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                       Opacity(
                         opacity: (1.0 - goldFactor).clamp(0.0, 1.0),
                         child: Image.asset(
-                          'assets/images/valeria_core_cyan.png',
+                          'assets/images/jarvis_core_cyan.png',
                           width: sphereDiameter,
                           height: sphereDiameter,
                           fit: BoxFit.contain,
@@ -870,7 +870,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                       Opacity(
                         opacity: goldFactor.clamp(0.0, 1.0),
                         child: Image.asset(
-                          'assets/images/valeria_core_gold.png',
+                          'assets/images/jarvis_core_gold.png',
                           width: sphereDiameter,
                           height: sphereDiameter,
                           fit: BoxFit.contain,
@@ -1031,7 +1031,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   Opacity(
                     opacity: cyanOpacity,
                     child: Image.asset(
-                      'assets/images/valeria_male_hologram.png',
+                      'assets/images/jarvis_male_hologram.png',
                       width: avatarWidth,
                       height: avatarHeight,
                       fit: BoxFit.contain,
@@ -1043,7 +1043,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                     Opacity(
                       opacity: purpleOpacity,
                       child: Image.asset(
-                        'assets/images/valeria_male_hologram_purple.png',
+                        'assets/images/jarvis_male_hologram_purple.png',
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,
@@ -1055,7 +1055,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                     Opacity(
                       opacity: goldOpacity,
                       child: Image.asset(
-                        'assets/images/valeria_male_hologram_gold.png',
+                        'assets/images/jarvis_male_hologram_gold.png',
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,
