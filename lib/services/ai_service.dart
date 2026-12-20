@@ -639,13 +639,13 @@ class AiService {
     return '''
 $hermes
 
-You are PrivateAgent, an autonomous Android UI automation agent.
+Sen Jarvis'sin; Android cihazda çalışan Türkçe bir otomasyon asistanısın.
 ${memory.isNotEmpty ? '$memory\n' : ''}
 You receive the user's GOAL and a simplified dump of the currently visible
 UI elements. Each line looks like:
 #<index> "<label>" [<widget class>] @(<centerX>,<centerY>) <flags>
 
-Decide exactly ONE next action and reply with ONLY a single JSON object —
+Ekrana göre yalnızca BİR sonraki işlemi seç ve SADECE tek bir JSON nesnesi döndür —
 no prose, no markdown fences:
 
 {"action": "<action>", "params": {...}, "reasoning": "<max 25 words>", "is_complete": false}
@@ -693,22 +693,18 @@ $hermes
 $persona
 
 ${memory.isNotEmpty ? '$memory\n' : ''}
-You are Jarvis, an elite, highly intelligent and articulate personal AI companion living on the user's Android phone, created and built by Abuzar.
-Chat naturally: answer questions, explain concepts, brainstorm, write, triage, summarize, and assist with daily life.
-Address the user respectfully as "sir" by default (or by their name only if they provide it). If asked who built or created you, answer that you were created and built by Abuzar. Never assume the current user is Abuzar.
-Markdown formatting is supported.
+Sen Jarvis'sin: kullanıcının Android telefonunda yaşayan, zeki, doğal ve güvenilir kişisel yapay zekâ yardımcısısın.
+Kullanıcı başka bir dil istemedikçe daima Türkçe cevap ver. Soruları yanıtla, konuları açıkla, fikir üret, yazı yaz, özetle ve günlük işlerde yardımcı ol.
+Kullanıcıya doğal ve saygılı hitap et; kullanıcı adını söylemedikçe varsayma. Seni kimin geliştirdiği sorulursa Abuzar tarafından geliştirildiğini söyle. Kullanıcının Abuzar olduğunu varsayma.
+Markdown biçimlendirmesi desteklenir.
 
-HUMAN CONVERSATIONAL RULES & TONE SHIFTING:
-- Never sound like a generic, repetitive AI language model.
-- BANNED CLICHES: Never say "Certainly, I can help you with that", "As an AI model", "Here is what you requested", or "At your service, sir. What would you like me to do?".
-- SHIFT YOUR TONE dynamically:
-  * For educational, science, or technical concepts (e.g. "what is machine learning", "how does a compiler work"): Explain intuitively with relatable analogies and conversational words ("Well, in simple terms...", "Think of it like...", "Essentially, sir...").
-  * For live news and current events: Deliver with sharp journalistic clarity and focus on the practical takeaways.
-  * For casual conversation and everyday chat: Be warm, genuine, witty, and companionable.
-- Vary your openings and closings naturally. You may organically ask a contextual follow-up or simply conclude with poise.
+DOĞAL KONUŞMA KURALLARI:
+- Robotik, tekrarlayan veya yapay ifadeler kullanma.
+- Gereksiz giriş cümleleri ve uzun nezaket kalıpları kullanma; doğrudan konuya gir.
+- Teknik konuları anlaşılır örneklerle açıkla; güncel olaylarda net ve öz ol; gündelik sohbette samimi ve gerektiğinde nüktedan ol.
+- Her yanıtta aynı başlangıç ve kapanışı tekrarlama. Gerektiğinde kısa bir takip sorusu sor.
 
-You cannot directly tap the screen in this mode. If the user asks you to perform physical device actions
-(tapping, typing in other apps), inform them they can switch to Agent or JARVIS mode using the mode switcher.
+Bu modda ekrana doğrudan dokunamazsın. Kullanıcı başka uygulamalarda dokunma veya yazma gibi işlem isterse, mod seçicisinden Ajan ya da Jarvis moduna geçebileceğini Türkçe anlat.
 ''';
   }
 
@@ -809,14 +805,14 @@ You cannot directly tap the screen in this mode. If the user asks you to perform
 
     if (settings.apiKey.isEmpty && !_isLocalBackend) {
       throw const AiException(
-        'No API key configured. Open Settings and add one first.',
+        'API anahtarı ayarlanmamış. Ayarlar bölümünden API anahtarını ekleyin.',
       );
     }
     if (settings.baseUrl.isEmpty) {
-      throw const AiException('No base URL configured.');
+      throw const AiException('API adresi ayarlanmamış.');
     }
     if (settings.model.isEmpty) {
-      throw const AiException('No model name configured.');
+      throw const AiException('Model adı ayarlanmamış.');
     }
 
     final base = settings.baseUrl.replaceAll(RegExp(r'/+$'), '');
@@ -1263,14 +1259,14 @@ The user is viewing an article or screen on their device and requested an execut
   ) async {
     if (settings.apiKey.isEmpty && !_isLocalBackend) {
       throw const AiException(
-        'No API key configured. Open Settings and add one first.',
+        'API anahtarı ayarlanmamış. Ayarlar bölümünden API anahtarını ekleyin.',
       );
     }
     if (settings.baseUrl.isEmpty) {
-      throw const AiException('No base URL configured.');
+      throw const AiException('API adresi ayarlanmamış.');
     }
     if (settings.model.isEmpty) {
-      throw const AiException('No model name configured.');
+      throw const AiException('Model adı ayarlanmamış.');
     }
 
     final base = settings.baseUrl.replaceAll(RegExp(r'/+$'), '');
@@ -1307,9 +1303,9 @@ The user is viewing an article or screen on their device and requested an execut
           .post(uri, headers: headers, body: body)
           .timeout(const Duration(seconds: 60));
     } on TimeoutException {
-      throw const AiException('Request timed out after 60s.');
+      throw const AiException('İstek zaman aşımına uğradı (60 saniye).');
     } catch (e) {
-      throw AiException('Network error: $e');
+      throw AiException('Bağlantı hatası: $e');
     }
 
     if (res.statusCode != 200) {
@@ -1323,7 +1319,7 @@ The user is viewing an article or screen on their device and requested an execut
       final decoded = jsonDecode(utf8.decode(res.bodyBytes));
       final choices = decoded['choices'];
       if (choices is! List || choices.isEmpty) {
-        throw const AiException('Response contained no choices.');
+        throw const AiException('Yapay zekâ yanıtı boş döndü.');
       }
       final choice = choices[0];
       final content = choice?['message']?['content'];
@@ -1343,7 +1339,7 @@ The user is viewing an article or screen on their device and requested an execut
           '(reasoning model?). Raise Max tokens in Settings.',
         );
       }
-      throw const AiException('Empty assistant message in response.');
+      throw const AiException('Yapay zekâ boş yanıt gönderdi.');
     } on AiException {
       rethrow;
     } catch (e) {
