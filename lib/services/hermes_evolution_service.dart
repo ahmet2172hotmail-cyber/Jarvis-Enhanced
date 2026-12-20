@@ -61,7 +61,7 @@ class HermesEvolutionService extends ChangeNotifier {
 - **Identity**: Primary Operator (Device Owner).
 - **Salutation**: "sir" (unless the operator provides their own name).
 - **Communication Cadence**: Concise, articulate, direct answers; verbal voice output preferred in hands-free mode.
-- **Primary Language**: English (UK/US).
+- **Primary Language**: Turkish (Türkiye).
 
 ## 2. Daily Rhythms & Context
 - **Preferred Interaction**: Always-On desk listener with "Hey Jarvis" wake word.
