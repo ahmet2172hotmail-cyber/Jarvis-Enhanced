@@ -834,7 +834,7 @@ Bu modda ekrana doğrudan dokunamazsın. Kullanıcı başka uygulamalarda dokunm
     final body = jsonEncode({
       'model': settings.model,
       'messages': messages,
-      'max_tokens': settings.maxTokens,
+      'max_tokens': settings.provider == 'gemini' ? settings.maxTokens.clamp(256, 1024) : settings.maxTokens,
       'temperature': settings.temperature,
       'stream': true,
     });
