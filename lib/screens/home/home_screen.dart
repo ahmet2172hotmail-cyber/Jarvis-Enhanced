@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../models/task_history_entry.dart';
 import '../../services/calendar_reminder_service.dart';
-import '../../services/valeria_service.dart';
+import '../../services/jarvis_service.dart';
 import '../../services/notes_knowledge_service.dart';
 import '../../services/proactive_agent_service.dart';
 import '../../services/screen_automation_service.dart' hide Size;
@@ -17,7 +17,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/brain_dump_dialog.dart';
 import '../../widgets/chat_bubble.dart';
 import '../../widgets/glass_widgets.dart';
-import '../../widgets/valeria_hud_widget.dart';
+import '../../widgets/jarvis_hud_widget.dart';
 import '../../widgets/liquid_glass_mode_switcher.dart';
 import '../../widgets/status_chip.dart';
 import '../sessions/session_detail_screen.dart';
