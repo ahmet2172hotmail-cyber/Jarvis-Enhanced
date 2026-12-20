@@ -36,6 +36,10 @@ class SettingsService extends ChangeNotifier {
     if (_prefs?.getBool('ai_use_system_prompt') != true) {
       await _prefs?.setBool('ai_use_system_prompt', true);
     }
+    // Use a Turkish neural voice when the previous default English voice was selected.
+    if (_prefs?.getString('jarvis_neural_voice') == 'en-GB-RyanNeural') {
+      await _prefs?.setString('jarvis_neural_voice', 'tr-TR-AhmetNeural');
+    }
     // Migrate saved Gemini model IDs to the current fast Flash-Lite model.
     if (provider == 'gemini' &&
         (model == 'gemini-2.0-flash' ||
@@ -254,9 +258,9 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// Studio Neural Voice (Edge-TTS) for ultra-realistic human speech.
-  /// Defaults to en-GB-RyanNeural (Paul Bettany British JARVIS style).
+  /// Defaults to tr-TR-AhmetNeural for natural Turkish speech.
   String get jarvisNeuralVoice =>
-      _prefs?.getString('jarvis_neural_voice') ?? 'en-GB-RyanNeural';
+      _prefs?.getString('jarvis_neural_voice') ?? 'tr-TR-AhmetNeural';
   Future<void> setJarvisNeuralVoice(String value) async {
     await _prefs?.setString('jarvis_neural_voice', value);
     notifyListeners();
