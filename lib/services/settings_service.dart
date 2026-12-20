@@ -58,7 +58,7 @@ class SettingsService extends ChangeNotifier {
     'gemini': (
       label: 'Google Gemini',
       baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-      model: 'gemini-2.0-flash',
+      model: 'gemini-3.5-flash-lite',
     ),
     'openrouter': (
       label: 'OpenRouter',
@@ -113,9 +113,8 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Defaults to 2048 so reasoning models (which burn completion tokens on
-  /// hidden thinking before answering) still have budget left for the reply.
-  int get maxTokens => _prefs?.getInt('ai_max_tokens') ?? 2048;
+  /// A moderate default keeps everyday replies concise and reduces latency.
+  int get maxTokens => _prefs?.getInt('ai_max_tokens') ?? 1024;
   Future<void> setMaxTokens(int value) async {
     await _prefs?.setInt('ai_max_tokens', value.clamp(128, 16384));
     notifyListeners();
