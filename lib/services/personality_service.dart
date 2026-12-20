@@ -76,7 +76,7 @@ class PersonalityService extends ChangeNotifier {
     _initialized = true;
     final prefs = await SharedPreferences.getInstance();
 
-    final archStr = prefs.getString(_archetypeKey) ?? 'valeria';
+    final archStr = prefs.getString(_archetypeKey) ?? 'jarvis';
     _archetype = PersonalityArchetype.values.firstWhere(
       (a) => a.name == archStr,
       orElse: () => PersonalityArchetype.jarvis,
