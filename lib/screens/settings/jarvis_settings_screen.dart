@@ -126,7 +126,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           _sectionTitle('📁 Direct Storage & System Telemetry (No UI Taps)'),
           _directToolsCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('👁️ "Jarvis Eye" — Multimodal Camera Perception'),
+          _sectionTitle('👁️ Jarvis Eye — kamera ve görsel algılama'),
           _jarvisEyeCard(theme),
           const SizedBox(height: 20),
           _sectionTitle('🚀 Stark Superpowers & Cyber Suite'),
@@ -343,11 +343,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   // ---------------------------------------------------------------------------
   Widget _voiceCard(ThemeData theme) {
     final neuralVoiceOptions = [
-      ('en-GB-RyanNeural', 'Ryan (British Neural)', 'Paul Bettany style, warm, articulate & human'),
-      ('en-GB-ThomasNeural', 'Thomas (British Neural - Conversational)', 'Natural UK cadence and smooth phrasing'),
-      ('en-US-GuyNeural', 'Guy (US Neural - Studio Male)', 'Polished, authoritative US broadcaster tone'),
-      ('en-US-ChristopherNeural', 'Christopher (US Neural - Confident)', 'Direct, crisp and focused'),
-      ('en-IE-EmilyNeural', 'Emily (Irish Neural - F.R.I.D.A.Y.)', 'Charming, brisk Irish accent'),
+      ('en-GB-RyanNeural', 'Ryan (İngilizce ses)', 'Sıcak, akıcı ve doğal ses'),
+      ('en-GB-ThomasNeural', 'Thomas (İngilizce sohbet sesi)', 'Doğal ve akıcı konuşma'),
+      ('en-US-GuyNeural', 'Guy (Amerikan stüdyo sesi)', 'Net ve güven veren ton'),
+      ('en-US-ChristopherNeural', 'Christopher (Amerikan sesi)', 'Doğrudan, net ve odaklı'),
+      ('en-IE-EmilyNeural', 'Emily (İrlanda aksanlı ses)', 'Canlı ve akıcı ses'),
     ];
 
     return Card(
@@ -842,7 +842,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   Expanded(
                     child: Text(
                       hasTelegram
-                          ? 'Telegram Uplink: Connected (Chat ID: $ownerChat)'
+                          ? 'Telegram bağlantısı etkin (Sohbet kimliği: $ownerChat)'
                           : 'Telegram eşleştirilmedi. Fotoğraf göndermek için Ayarlar bölümünden yapılandırın.',
                       style: TextStyle(
                         fontSize: 11,
@@ -959,7 +959,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Floats over any browser or app. Glows Cyan on standby, turns Emerald Green when listening to your voice, and transitions to Solar Gold when computing or speaking.\n\nTap "Summarize Screen" from any webpage or article to receive an articulate executive briefing spoken aloud by Jarvis',
+              'Her uygulamanın üzerinde görünür. Beklemede mavi, sizi dinlerken yeşil, işlem yaparken altın renkte parlar.\n\nBir web sayfasını veya makaleyi Jarvis’e sesli olarak özetletmek için "Ekranı özetle" seçeneğine dokunun.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -1121,7 +1121,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Real-time camera snapshot & optical analysis (inspects objects, documents, physical errors, receipts, circuit boards) with LLM visual synthesis',
+                'Kamera görüntüsünü anlık inceler; nesneleri, belgeleri, hataları, fişleri ve devre kartlarını yapay zekâyla analiz eder.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.jarvisEyeEnabled,
@@ -1142,7 +1142,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       )
                     : const Icon(Icons.remove_red_eye_outlined, size: 18),
                 label: Text(vision.isInspecting
-                    ? 'Scanning Optical Target...'
+                    ? 'Görüntü analiz ediliyor...'
                     : 'Görsel algılamayı dene'),
                 onPressed: vision.isInspecting
                     ? null
@@ -2045,7 +2045,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  '"It\'s night time, sir. Should I turn on the night mode?" (9:00 PM – 11:30 PM)',
+                  '"Gece oldu efendim. Gece modunu açayım mı?" (21:00–23:30)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveNightModePrompt,
@@ -2077,7 +2077,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Warns 15–30m before scheduled calendar events with briefing & traffic check',
+                  'Takvim etkinliklerinden 15–30 dakika önce kısa bilgi ve trafik uyarısı verir.',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveMeetingReminders,
@@ -2093,7 +2093,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Evening check-in on remaining high-priority agenda items (5:00 PM – 7:30 PM)',
+                  'Akşam saatlerinde öncelikli görevlerinizi hatırlatır (17:00–19:30).',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveTaskReminderPrompt,
@@ -2109,7 +2109,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Asks to deliver weather, calendar & top headlines upon waking (7:00 AM – 9:30 AM)',
+                  'Uyandığınızda hava durumunu, takvimi ve önemli haberleri sunmayı önerir (07:00–09:30).',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveMorningBriefingPrompt,
@@ -2125,7 +2125,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Warns when battery drops below 20% and offers to engage Battery Saver protocol',
+                  'Pil yüzde 20’nin altına düştüğünde uyarır ve pil tasarrufunu açmayı önerir.',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveBatteryAlert,
