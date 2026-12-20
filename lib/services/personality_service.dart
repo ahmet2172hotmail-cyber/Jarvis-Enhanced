@@ -638,9 +638,11 @@ class PersonalityService extends ChangeNotifier {
     final operatorName = getOperatorName();
     final salutation = operatorName.isNotEmpty ? '$timeGreeting $operatorName' : '$timeGreeting, sir';
 
-    final dayName = DateFormat('EEEE').format(now);
-    final dateStr = DateFormat('MMMM d').format(now);
-    final timeStr = DateFormat('h:mm a').format(now);
+    const weekdays = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+    const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    final dayName = weekdays[now.weekday - 1];
+    final dateStr = '${now.day} ${months[now.month - 1]}';
+    final timeStr = DateFormat('HH:mm').format(now);
 
     final parts = <String>[];
     parts.add('$salutation. Saat $timeStr, günlerden $dayName, tarih $dateStr.');
