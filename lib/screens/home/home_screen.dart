@@ -224,7 +224,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         title: Row(
           children: [
             Text(
-              isJarvis ? 'JARVIS' : 'PrivateAgent',
+              isJarvis ? 'VALERIA' : 'PrivateAgent',
               style: isJarvis
                   ? const TextStyle(
                       color: Color(0xFF00E5FF),
