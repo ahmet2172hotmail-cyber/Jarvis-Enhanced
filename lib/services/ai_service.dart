@@ -96,7 +96,7 @@ class JarvisIntent {
         lower.startsWith('run macro')) {
       return JarvisIntent(
         type: JarvisIntentType.macro,
-        spoken: 'Accessing autonomous macro recorder, sir.',
+        spoken: 'Otomatik makro kaydediciyi açıyorum efendim.',
         toolArg: command,
       );
     }
@@ -113,7 +113,7 @@ class JarvisIntent {
         lower.contains('desk lamp')) {
       return JarvisIntent(
         type: JarvisIntentType.smartHome,
-        spoken: 'Accessing smart home and IoT telemetry, sir.',
+        spoken: 'Akıllı ev ve cihaz kontrolünü açıyorum efendim.',
         toolArg: command,
       );
     }
@@ -126,7 +126,7 @@ class JarvisIntent {
         lower.contains('travel time')) {
       return JarvisIntent(
         type: JarvisIntentType.commute,
-        spoken: 'Analyzing traffic conditions and commute routes, sir.',
+        spoken: 'Yol ve trafik durumunu inceliyorum efendim.',
         toolArg: command,
       );
     }
@@ -152,8 +152,8 @@ class JarvisIntent {
       return JarvisIntent(
         type: JarvisIntentType.workflow,
         spoken: isDisarm
-            ? 'Standing down Sentry Protocol, sir. Security watchdog disarmed.'
-            : 'Sentry Protocol active, sir. Motion sensors armed. Security perimeter established.',
+            ? 'Güvenlik ve hareket izleme kapatıldı efendim.'
+            : 'Güvenlik modu etkin efendim. Hareket sensörleri izlemeye başladı.',
         toolArg: isDisarm ? 'sentry_disarm' : 'sentry_arm',
       );
     }
@@ -168,8 +168,8 @@ class JarvisIntent {
       return JarvisIntent(
         type: JarvisIntentType.airGestures,
         spoken: isOff
-            ? 'Air gesture sensors disengaged, sir.'
-            : 'Zero-touch air gestures engaged, sir. Proximity sensors active.',
+            ? 'Temassız hareketler kapatıldı efendim.'
+            : 'Temassız hareketler etkin efendim.',
         toolArg: command,
       );
     }
@@ -183,7 +183,7 @@ class JarvisIntent {
         lower.contains('charging speed')) {
       return JarvisIntent(
         type: JarvisIntentType.chargingTelemetry,
-        spoken: 'Accessing Arc Reactor charging telemetry, sir.',
+        spoken: 'Şarj bilgilerini kontrol ediyorum efendim.',
         toolArg: command,
       );
     }
@@ -196,7 +196,7 @@ class JarvisIntent {
         lower.contains('diplomat translator')) {
       return JarvisIntent(
         type: JarvisIntentType.polyglotDiplomat,
-        spoken: 'Polyglot Diplomat initialized, sir.',
+        spoken: 'Canlı çeviri özelliği başlatıldı efendim.',
         toolArg: command,
       );
     }
@@ -208,7 +208,7 @@ class JarvisIntent {
         lower.contains('emergency lockdown')) {
       return JarvisIntent(
         type: JarvisIntentType.codeBlack,
-        spoken: 'Code Black deceptive lockout protocol engaging, sir.',
+        spoken: 'Acil kilitleme modu başlatılıyor efendim.',
         toolArg: command,
       );
     }
@@ -221,7 +221,7 @@ class JarvisIntent {
       final isOff = lower.contains('hide') || lower.contains('close') || lower.contains('stop') || lower.contains('dismiss');
       return JarvisIntent(
         type: JarvisIntentType.floatingCopilot,
-        spoken: isOff ? 'Floating co-pilot dismissed, sir.' : 'Holographic floating co-pilot active, sir.',
+        spoken: isOff ? 'Yüzen Jarvis penceresi kapatıldı efendim.' : 'Yüzen Jarvis penceresi etkin efendim.',
         toolArg: command,
       );
     }
@@ -236,7 +236,7 @@ class JarvisIntent {
         lower.contains('satellite pass')) {
       return JarvisIntent(
         type: JarvisIntentType.airspaceRadar,
-        spoken: 'Scanning regional airspace and orbital tracking feeds, sir.',
+        spoken: 'Hava sahası ve uydu bilgilerini tarıyorum efendim.',
         toolArg: command,
       );
     }
@@ -248,7 +248,7 @@ class JarvisIntent {
         (lower.contains(' and ') && (lower.contains('remind') || lower.contains('schedule')) && (lower.contains('draft') || lower.contains('whatsapp') || lower.contains('todo') || lower.contains('calculate')))) {
       return JarvisIntent(
         type: JarvisIntentType.multiTaskDump,
-        spoken: 'Deconstructing chaotic multi-task dump into parallel directives, sir.',
+        spoken: 'Birden fazla isteğinizi ayrı görevlere dönüştürüyorum efendim.',
         toolArg: command,
       );
     }
@@ -264,7 +264,7 @@ class JarvisIntent {
         lower.contains('analyze circuit')) {
       return JarvisIntent(
         type: JarvisIntentType.opticalSolver,
-        spoken: 'Real-time optical HUD solver active, sir.',
+        spoken: 'Kamera ile anlık çözümleme başlatıldı efendim.',
         toolArg: command,
       );
     }
@@ -279,7 +279,7 @@ class JarvisIntent {
         lower.contains('port scan')) {
       return JarvisIntent(
         type: JarvisIntentType.networkAudit,
-        spoken: 'Initiating tactical network cyber security audit, sir.',
+        spoken: 'Ağ güvenliği denetimini başlatıyorum efendim.',
         toolArg: command,
       );
     }
@@ -291,7 +291,7 @@ class JarvisIntent {
         lower.contains('morning routine')) {
       return const JarvisIntent(
         type: JarvisIntentType.routine,
-        spoken: 'Good morning, sir. Preparing your morning briefing now.',
+        spoken: 'Günaydın efendim. Sabah bilgilendirmenizi hazırlıyorum.',
         toolArg: 'morning',
       );
     }
@@ -305,7 +305,7 @@ class JarvisIntent {
         !lower.contains('story')) {
       return const JarvisIntent(
         type: JarvisIntentType.routine,
-        spoken: 'Initiating Night Protocol for you now, sir.',
+        spoken: 'Gece modunu başlatıyorum efendim.',
         toolArg: 'evening',
       );
     }
@@ -319,7 +319,7 @@ class JarvisIntent {
         lower.contains('btc price')) {
       return JarvisIntent(
         type: JarvisIntentType.finance,
-        spoken: 'Scanning financial markets and cryptocurrency telemetry, sir.',
+        spoken: 'Finans ve kripto piyasalarını inceliyorum efendim.',
         toolArg: command,
       );
     }
@@ -333,7 +333,7 @@ class JarvisIntent {
         lower.contains('premier league')) {
       return JarvisIntent(
         type: JarvisIntentType.sports,
-        spoken: 'Checking sports feeds and match fixtures, sir.',
+        spoken: 'Spor haberlerini ve maç programını kontrol ediyorum efendim.',
         toolArg: command,
       );
     }
@@ -349,7 +349,7 @@ class JarvisIntent {
         lower.contains('pending tasks')) {
       return JarvisIntent(
         type: JarvisIntentType.todo,
-        spoken: 'Accessing your task agenda, sir.',
+        spoken: 'Görev listenizi açıyorum efendim.',
         toolArg: command,
       );
     }
@@ -363,7 +363,7 @@ class JarvisIntent {
         lower.contains('what did i note')) {
       return JarvisIntent(
         type: JarvisIntentType.notes,
-        spoken: 'Accessing your personal knowledge base, sir.',
+        spoken: 'Notlarınızı ve bilgi bankanızı açıyorum efendim.',
         toolArg: command,
       );
     }
@@ -377,7 +377,7 @@ class JarvisIntent {
         lower.contains('reminder for')) {
       return JarvisIntent(
         type: JarvisIntentType.calendar,
-        spoken: 'Accessing your calendar schedule and reminders, sir.',
+        spoken: 'Takviminizi ve hatırlatıcılarınızı açıyorum efendim.',
         toolArg: command,
       );
     }
@@ -391,7 +391,7 @@ class JarvisIntent {
         lower.contains('summarize email')) {
       return JarvisIntent(
         type: JarvisIntentType.email,
-        spoken: 'Accessing email stream, sir.',
+        spoken: 'E-posta kutunuzu açıyorum efendim.',
         toolArg: command,
       );
     }
@@ -409,7 +409,7 @@ class JarvisIntent {
         lower.startsWith('text to ')) {
       return JarvisIntent(
         type: JarvisIntentType.message,
-        spoken: 'Accessing communications telemetry, sir.',
+        spoken: 'Mesajlarınızı kontrol ediyorum efendim.',
         toolArg: command,
       );
     }
@@ -422,7 +422,7 @@ class JarvisIntent {
         lower.contains('what do you see')) {
       return JarvisIntent(
         type: JarvisIntentType.vision,
-        spoken: 'Observing your active screen display now, sir.',
+        spoken: 'Ekranınızı inceliyorum efendim.',
         toolArg: command,
       );
     }
@@ -434,7 +434,7 @@ class JarvisIntent {
         lower.contains('plan and book')) {
       return JarvisIntent(
         type: JarvisIntentType.multistep,
-        spoken: 'Initiating multi-step executive planning sequence, sir.',
+        spoken: 'Görevinizi adımlara ayırıp planlıyorum efendim.',
         toolArg: command,
       );
     }
@@ -446,7 +446,7 @@ class JarvisIntent {
         lower.contains('breaking news')) {
       return const JarvisIntent(
         type: JarvisIntentType.news,
-        spoken: 'Accessing live breaking news channels, sir.',
+        spoken: 'Güncel haberleri kontrol ediyorum efendim.',
       );
     }
 
@@ -460,28 +460,28 @@ class JarvisIntent {
       if (RegExp(r'\b(study mode|study protocol|study session|start studying)\b').hasMatch(lower)) {
         return const JarvisIntent(
           type: JarvisIntentType.workflow,
-          spoken: 'Initiating Study Protocol, sir.',
+          spoken: 'Çalışma modunu başlatıyorum efendim.',
           toolArg: 'study',
         );
       }
       if (RegExp(r'\b(sleep mode|sleep protocol|night mode|night protocol|goodnight|bedtime|go to sleep)\b').hasMatch(lower)) {
         return const JarvisIntent(
           type: JarvisIntentType.workflow,
-          spoken: 'Activating Night Protocol, sir.',
+          spoken: 'Gece modunu etkinleştiriyorum efendim.',
           toolArg: 'night',
         );
       }
       if (RegExp(r'\b(work mode|work protocol|focus mode|focus protocol|deep work)\b').hasMatch(lower)) {
         return const JarvisIntent(
           type: JarvisIntentType.workflow,
-          spoken: 'Focus Protocol engaged, sir.',
+          spoken: 'Odaklanma modu etkin efendim.',
           toolArg: 'work',
         );
       }
       if (RegExp(r'\b(cinema mode|cinema protocol|movie mode|theatre mode)\b').hasMatch(lower)) {
         return const JarvisIntent(
           type: JarvisIntentType.workflow,
-          spoken: 'Cinema Mode active, sir.',
+          spoken: 'Sinema modu etkin efendim.',
           toolArg: 'cinema',
         );
       }
@@ -491,7 +491,7 @@ class JarvisIntent {
     if (lower.contains('battery') || lower.contains('charging')) {
       return const JarvisIntent(
         type: JarvisIntentType.battery,
-        spoken: 'Checking battery status, sir.',
+        spoken: 'Pil durumunu kontrol ediyorum efendim.',
       );
     }
 
@@ -503,7 +503,7 @@ class JarvisIntent {
       }
       return JarvisIntent(
         type: JarvisIntentType.weather,
-        spoken: 'Accessing meteorological telemetry, sir.',
+        spoken: 'Hava durumunu kontrol ediyorum efendim.',
         toolArg: city,
       );
     }
@@ -513,7 +513,7 @@ class JarvisIntent {
         (lower == 'time' || lower == 'date')) {
       return const JarvisIntent(
         type: JarvisIntentType.datetime,
-        spoken: 'Checking temporal diagnostics, sir.',
+        spoken: 'Saat ve tarihi kontrol ediyorum efendim.',
       );
     }
 
@@ -521,14 +521,14 @@ class JarvisIntent {
     if (lower.contains('flashlight on') || lower.contains('torch on')) {
       return const JarvisIntent(
         type: JarvisIntentType.torch,
-        spoken: 'Engaging flashlight, sir.',
+        spoken: 'Feneri açıyorum efendim.',
         toolArg: 'on',
       );
     }
     if (lower.contains('flashlight off') || lower.contains('torch off')) {
       return const JarvisIntent(
         type: JarvisIntentType.torch,
-        spoken: 'Deactivating flashlight, sir.',
+        spoken: 'Feneri kapatıyorum efendim.',
         toolArg: 'off',
       );
     }
@@ -544,7 +544,7 @@ class JarvisIntent {
           .trim();
       return JarvisIntent(
         type: JarvisIntentType.webSearch,
-        spoken: 'Searching the live web for you now, sir.',
+        spoken: 'İnternette arama yapıyorum efendim.',
         toolArg: query.isNotEmpty ? query : command,
       );
     }
@@ -554,7 +554,7 @@ class JarvisIntent {
         lower.contains('increase volume')) {
       return const JarvisIntent(
         type: JarvisIntentType.system,
-        spoken: 'Increasing volume, sir.',
+        spoken: 'Sesi artırıyorum efendim.',
         systemCommand: 'volume_up',
       );
     }
@@ -563,35 +563,35 @@ class JarvisIntent {
         lower.contains('lower volume')) {
       return const JarvisIntent(
         type: JarvisIntentType.system,
-        spoken: 'Lowering volume, sir.',
+        spoken: 'Sesi azaltıyorum efendim.',
         systemCommand: 'volume_down',
       );
     }
     if (lower.contains('mute') || lower.contains('silence')) {
       return const JarvisIntent(
         type: JarvisIntentType.system,
-        spoken: 'Muting audio, sir.',
+        spoken: 'Sesi kapatıyorum efendim.',
         systemCommand: 'mute',
       );
     }
     if (lower.contains('screenshot') || lower.contains('screen shot')) {
       return const JarvisIntent(
         type: JarvisIntentType.system,
-        spoken: 'Capturing screen now, sir.',
+        spoken: 'Ekran görüntüsü alıyorum efendim.',
         systemCommand: 'screenshot',
       );
     }
     if (lower.contains('home screen') || lower == 'go home' || lower == 'home') {
       return const JarvisIntent(
         type: JarvisIntentType.system,
-        spoken: 'Navigating to home screen, sir.',
+        spoken: 'Ana ekrana dönüyorum efendim.',
         systemCommand: 'home',
       );
     }
     if (lower == 'go back' || lower == 'back') {
       return const JarvisIntent(
         type: JarvisIntentType.system,
-        spoken: 'Going back, sir.',
+        spoken: 'Geri dönüyorum efendim.',
         systemCommand: 'back',
       );
     }
@@ -605,7 +605,7 @@ class JarvisIntent {
         lower.startsWith('search ')) {
       return JarvisIntent(
         type: JarvisIntentType.action,
-        spoken: 'Right away, sir. Executing command.',
+        spoken: 'Hemen yapıyorum efendim.',
         actionGoal: command,
       );
     }
@@ -978,7 +978,7 @@ Respond with ONLY a single JSON object:
         if (decoded is Map) {
           final typeStr = decoded['type']?.toString().toLowerCase() ?? 'chat';
           final spoken =
-              decoded['spoken']?.toString() ?? 'At your service, sir.';
+              decoded['spoken']?.toString() ?? 'Emrinizdeyim efendim.';
           final toolArg = decoded['tool_arg']?.toString();
 
           JarvisIntentType type;
