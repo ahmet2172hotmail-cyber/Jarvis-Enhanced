@@ -982,12 +982,12 @@ class MainActivity : FlutterActivity() {
                     }
 
                     // ---------------------------------------------------------
-                    // Jarvis Eye Optical Scanner (Camera Capture)
+                    // Valeria Eye Optical Scanner (Camera Capture)
                     // ---------------------------------------------------------
                     "captureCameraPhoto" -> {
                         try {
                             val photoDir = File(cacheDir, "camera_snapshots").apply { mkdirs() }
-                            val photoFile = File(photoDir, "jarvis_eye_${System.currentTimeMillis()}.jpg")
+                            val photoFile = File(photoDir, "valeria_eye_${System.currentTimeMillis()}.jpg")
                             currentPhotoPath = photoFile.absolutePath
                             val photoUri = FileProvider.getUriForFile(
                                 this,
