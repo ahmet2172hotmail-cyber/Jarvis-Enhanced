@@ -1328,7 +1328,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.lock_person_outlined, color: Colors.redAccent),
               title: const Text('Acil kilitleme modu'),
-              subtitle: const Text('Simulates catastrophic kernel panic. Unlock: 4 taps in top-right corner or voice override'),
+              subtitle: const Text('Kritik sistem hatası ekranını taklit eder. Kilidi açmak için sağ üst köşeye 4 kez dokunun veya sesli komut kullanın.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red.withValues(alpha: 0.18),
@@ -1341,7 +1341,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     MaterialPageRoute(builder: (_) => const CodeBlackScreen()),
                   );
                 },
-                child: const Text('Arm Black'),
+                child: const Text('Kilit modunu başlat'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1350,8 +1350,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.picture_in_picture_alt, color: Color(0xFFBA68C8)),
-              title: const Text('Holographic Floating Co-Pilot'),
-              subtitle: const Text('Universal Arc Reactor bubble over other apps (WhatsApp, Chrome, Amazon)'),
+              title: const Text('Yüzen holografik yardımcı'),
+              subtitle: const Text('WhatsApp, Chrome ve diğer uygulamaların üzerinde Jarvis balonunu gösterir.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFBA68C8).withValues(alpha: 0.15),
@@ -1363,13 +1363,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Floating Co-Pilot overlay active on screen'),
+                        content: Text('Jarvis yüzen penceresi ekranda etkin.'),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );
                   }
                 },
-                child: const Text('Launch'),
+                child: const Text('Başlat'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1378,8 +1378,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.radar, color: Color(0xFF00E676)),
-              title: const Text('Airspace & Satellite Radar'),
-              subtitle: const Text('"Jarvis, what\'s flying above me?" — Live ADS-B flights and ISS orbital passes'),
+              title: const Text('Hava sahası ve uydu radarı'),
+              subtitle: const Text('"Jarvis, üzerimden ne geçiyor?" — Uçuşları ve ISS geçişlerini canlı takip eder.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00E676).withValues(alpha: 0.15),
@@ -1402,8 +1402,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.document_scanner_outlined, color: Color(0xFFFFB300)),
-              title: const Text('Real-Time Optical HUD Solver'),
-              subtitle: const Text('Point camera at math equations, monitor stack traces, or split dinner bills'),
+              title: const Text('Kamera ile anlık çözümleme'),
+              subtitle: const Text('Kamerayı matematik sorusuna, hata kaydına veya hesap fişine doğrultun.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFB300).withValues(alpha: 0.15),
@@ -1417,7 +1417,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const OpticalSolverDialog(),
                   );
                 },
-                child: const Text('Solve AR'),
+                child: const Text('Çözümle'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1426,8 +1426,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.security, color: cyan),
-              title: const Text('Network Security & Wi-Fi Scanner'),
-              subtitle: const Text('Sweeps local subnet, parses ARP MAC addresses, probes RTSP IP cameras and SSH ports'),
+              title: const Text('Ağ güvenliği ve Wi-Fi tarayıcısı'),
+              subtitle: const Text('Yerel ağı tarar, bağlı cihazları ve ağ servislerini inceler.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: cyan.withValues(alpha: 0.15),
@@ -1441,7 +1441,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const NetworkAuditDialog(),
                   );
                 },
-                child: const Text('Audit LAN'),
+                child: const Text('Ağı denetle'),
               ),
             ),
           ],
@@ -1525,7 +1525,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           backgroundColor: const Color(0xFFFF5252),
                         ),
                         icon: const Icon(Icons.stop, size: 16),
-                        label: const Text('Stop & Codify into AGENT.md'),
+                        label: const Text('Durdur ve AGENT.md dosyasına kaydet'),
                         onPressed: () async {
                           final skill = await recorder.stopRecording();
                           if (mounted) {
@@ -1548,7 +1548,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 width: double.infinity,
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.fiber_manual_record_outlined, size: 16),
-                  label: const Text('Start Recording Macro Demonstration'),
+                  label: const Text('Makro kaydını başlat'),
                   onPressed: () {
                     _showStartMacroDialog();
                   },
@@ -1612,14 +1612,14 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           ),
                           IconButton(
                             icon: const Icon(Icons.play_arrow_outlined, size: 20),
-                            tooltip: 'Replay Macro',
+                            tooltip: 'Makroyu yeniden oynat',
                             onPressed: () async {
                               await recorder.replaySkill(skill);
                             },
                           ),
                           IconButton(
                             icon: const Icon(Icons.delete_outline, size: 18),
-                            tooltip: 'Delete Macro',
+                            tooltip: 'Makroyu sil',
                             onPressed: () async {
                               await recorder.deleteSkill(skill.id);
                               setState(() {});
@@ -1640,7 +1640,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Record New Autonomous Macro'),
+        title: const Text('Yeni otomatik makro kaydet'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1653,9 +1653,9 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextField(
               controller: controller,
               decoration: const InputDecoration(
-                labelText: 'Macro Goal',
+                labelText: 'Makro hedefi',
                 border: OutlineInputBorder(),
-                hintText: 'e.g. Order usual coffee in Starbucks',
+                hintText: 'Örn. her zamanki kahvemi sipariş et',
               ),
             ),
           ],
@@ -1667,7 +1667,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           ),
           FilledButton.icon(
             icon: const Icon(Icons.fiber_manual_record, size: 16),
-            label: const Text('Start Recording'),
+            label: const Text('Kaydı başlat'),
             onPressed: () async {
               final goal = controller.text.trim();
               Navigator.pop(ctx);
@@ -1714,7 +1714,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.homeAssistantUrl,
               decoration: const InputDecoration(
-                labelText: 'Home Assistant Base URL',
+                labelText: 'Home Assistant sunucu adresi',
                 hintText: 'http://homeassistant.local:8123',
                 prefixIcon: Icon(Icons.link, size: 18),
                 border: OutlineInputBorder(),
@@ -1730,7 +1730,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               initialValue: _settings.homeAssistantToken,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: 'Long-Lived Access Token (Bearer)',
+                labelText: 'Kalıcı erişim anahtarı',
                 hintText: 'eyJhbGciOi...',
                 prefixIcon: Icon(Icons.key_outlined, size: 18),
                 border: OutlineInputBorder(),
@@ -1745,7 +1745,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.smartHomeDefaultEntity,
               decoration: const InputDecoration(
-                labelText: 'Default Target Entity ID',
+                labelText: 'Varsayılan cihaz kimliği',
                 hintText: 'light.living_room',
                 prefixIcon: Icon(Icons.lightbulb_outline, size: 18),
                 border: OutlineInputBorder(),
@@ -1768,7 +1768,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.network_check, size: 16),
-                    label: const Text('Test Connection', style: TextStyle(fontSize: 12)),
+                    label: const Text('Bağlantıyı test et', style: TextStyle(fontSize: 12)),
                     onPressed: smartHome.isConnecting
                         ? null
                         : () async {
@@ -1796,14 +1796,14 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Dispatched Light ON signal'),
+                          content: Text('Işık açma komutu gönderildi'),
                           duration: Duration(seconds: 2),
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
                     }
                   },
-                  child: const Text('Turn ON', style: TextStyle(fontSize: 12)),
+                  child: const Text('Aç', style: TextStyle(fontSize: 12)),
                 ),
                 const SizedBox(width: 6),
                 FilledButton.tonal(
@@ -1815,14 +1815,14 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Dispatched Light OFF signal'),
+                          content: Text('Işık kapatma komutu gönderildi'),
                           duration: Duration(seconds: 2),
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
                     }
                   },
-                  child: const Text('Turn OFF', style: TextStyle(fontSize: 12)),
+                  child: const Text('Kapat', style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
@@ -1864,8 +1864,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.commuteHomeAddress,
               decoration: const InputDecoration(
-                labelText: 'Home / Origin Address',
-                hintText: 'e.g. 10 Downing Street or Downtown',
+                labelText: 'Başlangıç adresi',
+                hintText: 'Örn. ev adresi veya şehir merkezi',
                 prefixIcon: Icon(Icons.home_outlined, size: 18),
                 border: OutlineInputBorder(),
                 isDense: true,
@@ -1879,8 +1879,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.commuteWorkAddress,
               decoration: const InputDecoration(
-                labelText: 'Work / Standard Destination',
-                hintText: 'e.g. Tech Park or Stark Tower',
+                labelText: 'İş veya hedef adresi',
+                hintText: 'Örn. iş yeri veya hedef nokta',
                 prefixIcon: Icon(Icons.business_outlined, size: 18),
                 border: OutlineInputBorder(),
                 isDense: true,
@@ -2156,12 +2156,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 children: [
                   OutlinedButton.icon(
                     icon: const Icon(Icons.nightlight_round, size: 14),
-                    label: const Text('Test Night Mode', style: TextStyle(fontSize: 12)),
+                    label: const Text('Gece modunu dene', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('night');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Night Mode auto-speak... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Gece modu sesli uyarısı test ediliyor. Jarvis’e "Evet" veya "Hayır" deyin.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2169,12 +2169,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.menu_book, size: 14),
-                    label: const Text('Test Study Protocol', style: TextStyle(fontSize: 12)),
+                    label: const Text('Çalışma modunu dene', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('study');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Study Protocol prompt... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Çalışma modu sesli uyarısı test ediliyor. Jarvis’e "Evet" veya "Hayır" deyin.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2182,12 +2182,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.calendar_today, size: 14),
-                    label: const Text('Test Meeting Alert', style: TextStyle(fontSize: 12)),
+                    label: const Text('Toplantı uyarısını dene', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('meeting');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Meeting Alert... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Toplantı uyarısı test ediliyor. Jarvis’e "Evet" veya "Hayır" deyin.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2195,12 +2195,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.check_circle_outline, size: 14),
-                    label: const Text('Test Tasks Review', style: TextStyle(fontSize: 12)),
+                    label: const Text('Görev özetini dene', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('todo');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Tasks Review... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Görev özeti test ediliyor. Jarvis’e "Evet" veya "Hayır" deyin.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2313,7 +2313,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.manage_search_rounded, size: 18),
-                  label: const Text('Manage', style: TextStyle(fontSize: 12)),
+                  label: const Text('Yönet', style: TextStyle(fontSize: 12)),
                   onPressed: () => _showMemoryFactsSheet(),
                 ),
               ],
@@ -2326,7 +2326,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   foregroundColor: theme.colorScheme.error,
                 ),
                 icon: const Icon(Icons.delete_forever_outlined, size: 18),
-                label: const Text('Wipe All Conversational Memory'),
+                label: const Text('Tüm konuşma hafızasını sil'),
                 onPressed: () => _confirmWipeMemory(),
               ),
             ),
@@ -2383,7 +2383,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           child: TextField(
                             controller: addController,
                             decoration: const InputDecoration(
-                              hintText: 'Add a new fact (e.g. "Favorite team is Arsenal")',
+                              hintText: 'Yeni bilgi ekle (örn. tuttuğum takım...)',
                               isDense: true,
                             ),
                           ),
@@ -2412,7 +2412,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           ? const Center(
                               child: Padding(
                                 padding: EdgeInsets.all(24),
-                                child: Text('No facts stored yet.'),
+                                child: Text('Henüz kaydedilmiş bilgi yok.'),
                               ),
                             )
                           : ListView.builder(
@@ -2453,7 +2453,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Wipe All Memory?'),
+        title: const Text('Tüm hafıza silinsin mi?'),
         content: const Text(
           'This will permanently delete all cross-session dialogue history, learned preferences, and stored facts. This action cannot be undone.',
         ),
@@ -2471,12 +2471,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               await ConversationalMemoryService.instance.wipeAll();
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('All memory wiped successfully.')),
+                  const SnackBar(content: Text('Tüm hafıza silindi.')),
                 );
                 setState(() {});
               }
             },
-            child: const Text('Wipe All'),
+            child: const Text('Tümünü sil'),
           ),
         ],
       ),
@@ -2601,7 +2601,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               content: _hermes.soulMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'SOUL.md',
-                title: 'Core Identity & Behavioral Constitution',
+                title: 'Temel kimlik ve davranış kuralları',
                 slotBadge: 'SLOT 1',
                 initialContent: _hermes.soulMd,
                 onSave: (val) => _hermes.updateSoul(val),
@@ -2623,7 +2623,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               content: _hermes.userMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'USER.md',
-                title: 'Operator Profile & Learned Preferences',
+                title: 'Kullanıcı profili ve öğrenilen tercihler',
                 slotBadge: 'SLOT 2',
                 initialContent: _hermes.userMd,
                 onSave: (val) => _hermes.updateUser(val),
@@ -2645,7 +2645,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               content: _hermes.agentMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'AGENT.md',
-                title: 'Operating Protocols & Self-Evolving Skills',
+                title: 'Çalışma kuralları ve gelişen beceriler',
                 slotBadge: 'SLOT 3',
                 initialContent: _hermes.agentMd,
                 onSave: (val) => _hermes.updateAgent(val),
@@ -2659,13 +2659,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               width: double.infinity,
               child: FilledButton.icon(
                 icon: const Icon(Icons.auto_mode_rounded, size: 18),
-                label: const Text('Evolve Now (Synthesize Memories & Skills)'),
+                label: const Text('Şimdi geliştir (hafıza ve becerileri birleştir)'),
                 onPressed: () async {
                   await _hermes.evolveContext();
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Hermes Engine evolved SOUL.md, USER.md & AGENT.md with latest telemetry!'),
+                        content: Text('Hermes motoru SOUL.md, USER.md ve AGENT.md dosyalarını güncelledi!'),
                         duration: Duration(seconds: 2),
                         behavior: SnackBarBehavior.floating,
                       ),
@@ -2680,7 +2680,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               width: double.infinity,
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.restore_page_outlined, size: 18),
-                label: const Text('Reset All Context Files to Defaults'),
+                label: const Text('Tüm bağlam dosyalarını varsayılana döndür'),
                 onPressed: () => _confirmResetHermesAll(),
               ),
             ),
@@ -2885,7 +2885,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Reset All Hermes Files?'),
+        title: const Text('Tüm Hermes dosyaları sıfırlansın mı?'),
         content: const Text(
           'This will revert SOUL.md, USER.md, and AGENT.md to their default Nous Research templates.',
         ),
@@ -2900,12 +2900,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               await _hermes.resetAll();
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('All Hermes context files reset to defaults.')),
+                  const SnackBar(content: Text('Tüm Hermes bağlam dosyaları varsayılana döndürüldü.')),
                 );
                 setState(() {});
               }
             },
-            child: const Text('Reset All'),
+            child: const Text('Tümünü sıfırla'),
           ),
         ],
       ),
@@ -3035,7 +3035,7 @@ class _HermesMarkdownEditorSheetState
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     icon: const Icon(Icons.restore, size: 14),
-                    label: const Text('Reset File', style: TextStyle(fontSize: 11)),
+                    label: const Text('Dosyayı sıfırla', style: TextStyle(fontSize: 11)),
                     onPressed: () async {
                       await widget.onReset();
                       if (context.mounted) {
@@ -3067,7 +3067,7 @@ class _HermesMarkdownEditorSheetState
                       ),
                       decoration: const InputDecoration(
                         border: InputBorder.none,
-                        hintText: 'Enter markdown content...',
+                        hintText: 'Markdown içeriğini girin...',
                       ),
                     ),
                   ),
@@ -3099,7 +3099,7 @@ class _HermesMarkdownEditorSheetState
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.save_outlined),
-                    label: Text(_saving ? 'Saving...' : 'Save Changes to ${widget.fileName}'),
+                    label: Text(_saving ? 'Kaydediliyor...' : '${widget.fileName} değişikliklerini kaydet'),
                     onPressed: _saving
                         ? null
                         : () async {
@@ -3109,7 +3109,7 @@ class _HermesMarkdownEditorSheetState
                               Navigator.of(context).pop();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Saved changes to ${widget.fileName}'),
+                                  content: Text('${widget.fileName} değişiklikleri kaydedildi'),
                                   duration: const Duration(seconds: 2),
                                 ),
                               );
