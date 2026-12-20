@@ -132,7 +132,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           _sectionTitle('🚀 Stark Superpowers & Cyber Suite'),
           _starkSuperpowersCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('🪄 Autonomous "Macro Recorder" (Hermes Skills)'),
+          _sectionTitle('🪄 Otomatik makro kaydedici (Hermes becerileri)'),
           _macroRecorderCard(theme),
           const SizedBox(height: 20),
           _sectionTitle('🏠 Smart Home & IoT Automation (Home Assistant)'),
@@ -360,7 +360,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Always-On Continuous Listening',
+                'Sürekli arka plan dinleme',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
@@ -384,11 +384,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Ultra-Realistic Studio Neural Voice',
+                'Doğal stüdyo konuşma sesi',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
-                'Broadcast-grade natural human voice synthesis (auto-falls back offline)',
+                'Doğal insan sesi sentezi (çevrimdışı sese geçebilir)',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.useNeuralVoice,
@@ -400,7 +400,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             const SizedBox(height: 8),
 
             const Text(
-              'Voice Model & Personality',
+              'Ses modeli ve kişilik',
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
@@ -453,7 +453,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   icon: const Icon(Icons.volume_up_rounded, size: 22),
                   onPressed: () async {
                     await VoiceService.instance.speak(
-                      'All systems operational, sir. Standing by for your command.',
+                      'Tüm sistemler hazır efendim. Komutunuzu bekliyorum.',
                     );
                   },
                 ),
@@ -478,7 +478,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Personality Archetype',
+              'Asistan kişiliği',
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
@@ -520,7 +520,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Formality & Cadence',
+              'Hitap ve konuşma tarzı',
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
@@ -547,7 +547,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Humor & Wit',
+              'Mizah ve espri',
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
@@ -576,11 +576,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Emotional Intelligence & Sensing',
+                'Duygusal algılama',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Detects urgency, stress, and fatigue from phrasing and dynamically adapts conversational empathy',
+                'Aciliyet, stres ve yorgunluğu konuşma biçiminizden algılar; yanıt tarzını buna göre ayarlar.',
                 style: TextStyle(fontSize: 12),
               ),
               value: personality.emotionalAwarenessEnabled,
@@ -610,11 +610,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Self-Evolving Skills & Workflows',
+                'Gelişen beceriler ve iş akışları',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
-                'Hermes Engine: automatically detects user intent and engages hardware protocols',
+                'Hermes motoru istekleri algılar ve ilgili telefon özelliklerini çalıştırır.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.jarvisWorkflowsEnabled,
@@ -626,7 +626,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             if (_settings.jarvisWorkflowsEnabled) ...[
               const SizedBox(height: 8),
               Text(
-                'ACTIVE HARDWARE PROTOCOLS',
+                'ETKİN TELEFON İŞLEMLERİ',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -777,15 +777,15 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Tactical Sentry Watchdog',
+                        'Güvenlik ve hareket izleme',
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Text(
                         isArmed
-                            ? 'ARMED // Monitoring accelerometer & perimeter'
-                            : 'STANDBY // Motion sensors disarmed',
+                            ? 'AÇIK // Hareket sensörü izleniyor'
+                            : 'BEKLEMEDE // Hareket sensörü kapalı',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -811,7 +811,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Armed watchdog detects unauthorized handling, speaks an imposing security warning, captures a silent front-camera snapshot, and immediately transmits the photo to your paired Telegram terminal.',
+              'İzinsiz hareket algılandığında uyarı verir, ön kamerayla sessiz fotoğraf çeker ve eşleştirilmiş Telegram hesabına gönderir.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -857,7 +857,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             if (sentry.lastBreachTime != null) ...[
               const SizedBox(height: 10),
               Text(
-                'Last breach incident: ${sentry.lastBreachTime}',
+                'Son güvenlik olayı: ${sentry.lastBreachTime}',
                 style: const TextStyle(fontSize: 11, color: Color(0xFFFF5252), fontStyle: FontStyle.italic),
               ),
             ],
@@ -906,13 +906,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Floating Arc-Reactor HUD',
+                        'Yüzen Arc Reactor arayüzü',
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const Text(
-                        'System-Wide Holographic Overlay',
+                        'Telefon genelinde holografik pencere',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -944,7 +944,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       await FlutterOverlayWindow.showOverlay(
                         enableDrag: true,
                         overlayTitle: 'Jarvis HUD',
-                        overlayContent: 'Stark Arc Reactor Core Active',
+                        overlayContent: 'Arc Reactor çekirdeği etkin',
                         flag: OverlayFlag.defaultFlag,
                         visibility: NotificationVisibility.visibilityPublic,
                         positionGravity: PositionGravity.auto,
@@ -1005,13 +1005,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Direct Hardware & Storage Tools',
+                        'Donanım ve depolama araçları',
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const Text(
-                        'Zero UI Taps // Native System APIs',
+                        'Doğrudan Android sistem işlemleri',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -1085,7 +1085,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       content: song,
                       folder: 'Download',
                     );
-                    const msg = 'Created song.txt directly in Download folder!';
+                    const msg = 'song.txt dosyası İndirilenler klasörüne kaydedildi!';
                     await VoiceService.instance.speak('I have created song.txt directly in your Download folder, sir.');
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -1185,7 +1185,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                         ),
                         const SizedBox(width: 6),
                         const Text(
-                          'LATEST OPTICAL TELEMETRY',
+                          'SON GÖRSEL ANALİZ BİLGİLERİ',
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
@@ -1237,7 +1237,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 const Icon(Icons.shield_outlined, color: cyan, size: 22),
                 const SizedBox(width: 8),
                 Text(
-                  'Stark Tactical Superpowers Suite',
+                  'Gelişmiş Jarvis özellikleri',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -1246,7 +1246,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Zero-touch proximity gestures, Arc Reactor plug-in telemetry, live diplomatic voice translation, overhead airspace radar, and cyber defense network auditing.',
+              'Temassız hareketler, şarj bilgileri, canlı sesli çeviri, hava sahası radarı ve ağ güvenliği denetimi.',
               style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70),
             ),
             const Divider(height: 24),
@@ -1465,11 +1465,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Autonomous Macro Recording',
+                'Otomatik makro kaydı',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Record user interaction sequences across other apps via accessibility events and codify them into named executable skills in AGENT.md',
+                'Erişilebilirlik olaylarıyla uygulamalardaki işlem adımlarını kaydeder ve AGENT.md içinde yeniden kullanılabilir becerilere dönüştürür.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.macroRecorderEnabled,
@@ -1502,7 +1502,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'RECORDING: "${recorder.activeMacroGoal}"',
+                          'KAYIT: "${recorder.activeMacroGoal}"',
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
@@ -1514,7 +1514,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     ),
                     const SizedBox(height: 4),
                     const Text(
-                      'Demonstrate actions across any app. Accessibility events are being mapped into TaskSteps.',
+                      'Herhangi bir uygulamada işlemleri gerçekleştirin. Erişilebilirlik olayları görev adımlarına dönüştürülüyor.',
                       style: TextStyle(fontSize: 11),
                     ),
                     const SizedBox(height: 8),
@@ -1559,7 +1559,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             Row(
               children: [
                 const Text(
-                  'CODIFIED MACRO SKILLS',
+                  'KAYDEDİLEN MAKROLAR',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1636,7 +1636,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   }
 
   void _showStartMacroDialog() {
-    final controller = TextEditingController(text: 'Open Spotify and play workout');
+    final controller = TextEditingController(text: 'Spotify’ı aç ve müzik çal');
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -1646,7 +1646,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Enter the natural language goal of this macro. Once recording starts, perform the actions in any app on your phone:',
+              'Bu makronun amacını yazın. Kayıt başladıktan sonra telefonunuzdaki uygulamalarda yapmak istediğiniz işlemleri gerçekleştirin:',
               style: TextStyle(fontSize: 12.5),
             ),
             const SizedBox(height: 12),
@@ -1697,11 +1697,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Smart Home & IoT Controls',
+                'Akıllı ev ve cihaz kontrolü',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Local network REST/webhook controls for Home Assistant (lights, switches, scenes) with voice triggers & Night/Cinema protocol integration',
+                'Home Assistant üzerinden ışıkları, anahtarları ve sahneleri sesli komutla yönetin.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.smartHomeEnabled,
@@ -1847,11 +1847,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Proactive Commute & Traffic Warnings',
+                'Yol ve trafik uyarıları',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Computes real-time drive times & rush-hour congestion linked with calendar meetings to warn you proactively when to depart',
+                'Takvim etkinliklerinize göre yol süresini ve trafiği hesaplayarak ne zaman çıkmanız gerektiğini bildirir.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.proactiveCommuteEnabled,
@@ -1902,8 +1902,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       )
                     : const Icon(Icons.directions_car_outlined, size: 16),
                 label: Text(commute.isChecking
-                    ? 'Calculating Live Route...'
-                    : 'Check Live Commute & Traffic'),
+                    ? 'Güncel rota hesaplanıyor...'
+                    : 'Yol ve trafiği kontrol et'),
                 onPressed: commute.isChecking
                     ? null
                     : () async {
@@ -1996,7 +1996,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Autonomous Proactive Voice Prompts',
+                'Proaktif sesli hatırlatmalar',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
@@ -2014,7 +2014,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  'Hands-Free Voice Confirmation',
+                  'Eller serbest sesli onay',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                 ),
                 subtitle: const Text(
@@ -2029,7 +2029,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               ),
               const Divider(height: 20),
               const Text(
-                'AUTONOMOUS TIME & SCHEDULE TRIGGERS',
+                'ZAMANLANMIŞ OTOMATİK HATIRLATICILAR',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -2136,7 +2136,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               ),
               const Divider(height: 24),
               const Text(
-                'TEST PROACTIVE AUTONOMOUS PROMPTS',
+                'OTOMATİK HATIRLATICILARI DENE',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -2230,11 +2230,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Local-First Privacy Mode',
+                'Önce cihazda gizlilik modu',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Forces 100% on-device AI via Ollama (127.0.0.1:11434) & offline TTS — zero data sent outside your device',
+                'Ollama ve çevrimdışı ses kullanarak yapay zekâyı cihazda çalıştırır; veriler dışarı gönderilmez.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.localFirstPrivacyMode,
@@ -2247,11 +2247,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Permission Confirmation for Sensitive Actions',
+                'Hassas işlemler için izin onayı',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Asks for explicit confirmation before sending messages, making calls, or executing high-impact device actions',
+                'Mesaj göndermeden, arama yapmadan veya önemli telefon işlemlerini gerçekleştirmeden önce onay ister.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.confirmRiskyActions,
@@ -2276,11 +2276,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
               ),
               title: const Text(
-                'App & Inbox Permissions Hub',
+                'Uygulama ve gelen kutusu izinleri',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Audit and grant permissions for SMS inbox, email stream, mic & screen automation',
+                'SMS, e-posta, mikrofon ve ekran otomasyonu izinlerini denetleyin.',
                 style: TextStyle(fontSize: 12),
               ),
               trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
@@ -2298,7 +2298,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Conversational Memory & Facts',
+                        'Sohbet hafızası ve bilgiler',
                         style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 2),
@@ -2363,7 +2363,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
-                            'Remembered Facts & Preferences',
+                            'Hatırlanan bilgiler ve tercihler',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -2455,7 +2455,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Tüm hafıza silinsin mi?'),
         content: const Text(
-          'This will permanently delete all cross-session dialogue history, learned preferences, and stored facts. This action cannot be undone.',
+          'Bu işlem sohbet geçmişini, öğrenilen tercihleri ve kayıtlı bilgileri kalıcı olarak siler. Geri alınamaz.',
         ),
         actions: [
           TextButton(
@@ -2492,8 +2492,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
     final agentLines = _hermes.agentMd.trim().split('\n').length;
 
     final lastEvolved = _hermes.lastEvolvedAt != null
-        ? 'Last evolved: ${_hermes.lastEvolvedAt!.toLocal().toString().split('.').first}'
-        : 'Default Hermes templates active';
+        ? 'Son güncelleme: ${_hermes.lastEvolvedAt!.toLocal().toString().split('.').first}'
+        : 'Varsayılan Hermes şablonları etkin';
 
     return Card(
       child: Padding(
@@ -2535,7 +2535,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       Row(
                         children: [
                           const Text(
-                            'Hermes Self-Evolution Engine',
+                            'Hermes gelişim motoru',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -2553,7 +2553,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                               ),
                             ),
                             child: const Text(
-                              'ACTIVE',
+                              'ETKİN',
                               style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
@@ -2566,7 +2566,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Tri-partite context files (SOUL, USER, AGENT) based on Nous Research Hermes.',
+                        'Nous Research Hermes tabanlı SOUL, USER ve AGENT bağlam dosyaları.',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                           fontSize: 11.5,
@@ -2596,7 +2596,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               badgeColor: const Color(0xFF00E5FF),
               icon: Icons.shield_outlined,
               description:
-                  'Defines agent persona, British poise, salutation ("sir"), behavioral guardrails, and ethics.',
+                  'Asistanın kişiliğini, hitap biçimini, davranış kurallarını ve etik ilkelerini tanımlar.',
               metrics: '$soulLines lines • ${_hermes.soulMd.length} chars',
               content: _hermes.soulMd,
               onTap: () => _openMarkdownEditor(
@@ -2618,7 +2618,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               badgeColor: const Color(0xFFFFB300),
               icon: Icons.person_outline_rounded,
               description:
-                  'Operator profile, cadence preferences, daily routines, and dynamically synthesized memory facts.',
+                  'Kullanıcı profilini, konuşma tercihlerini, günlük rutinleri ve hatırlanan bilgileri içerir.',
               metrics: '$userLines lines • ${_hermes.userMd.length} chars',
               content: _hermes.userMd,
               onTap: () => _openMarkdownEditor(
@@ -2640,7 +2640,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               badgeColor: const Color(0xFF7C4DFF),
               icon: Icons.smart_toy_outlined,
               description:
-                  'Operational protocols (Study, Night, Work, Cinema), hardware actuators, and self-evolved skills.',
+                  'Çalışma, gece ve sinema modlarını, telefon işlemlerini ve öğrenilen becerileri tanımlar.',
               metrics: '$agentLines lines • ${_hermes.agentMd.length} chars',
               content: _hermes.agentMd,
               onTap: () => _openMarkdownEditor(
@@ -2689,7 +2689,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               const SizedBox(height: 14),
               const Divider(height: 16),
               Text(
-                'RECENT SELF-EVOLUTION LOGS',
+                'SON GELİŞİM KAYITLARI',
                 style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
@@ -2833,7 +2833,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  'View & Edit Markdown',
+                  'Markdown dosyasını görüntüle ve düzenle',
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,
@@ -2887,7 +2887,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Tüm Hermes dosyaları sıfırlansın mı?'),
         content: const Text(
-          'This will revert SOUL.md, USER.md, and AGENT.md to their default Nous Research templates.',
+          'SOUL.md, USER.md ve AGENT.md dosyaları varsayılan şablonlarına döndürülecek.',
         ),
         actions: [
           TextButton(
