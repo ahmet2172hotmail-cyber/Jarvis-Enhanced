@@ -424,14 +424,6 @@ class MainActivity : FlutterActivity() {
         val lower = text.lowercase()
         return lower.contains("valeria") ||
                lower.contains("valerya") ||
-               lower.contains("jarvis") ||
-               lower.contains("javis") ||
-               lower.contains("jervis") ||
-               lower.contains("jarves") ||
-               lower.contains("jarvice") ||
-               lower.contains("charvis") ||
-               lower.contains("travis") ||
-               lower.contains("service") ||
                lower.contains("davis") ||
                lower.contains("davies") ||
                lower.contains("harvest") ||
