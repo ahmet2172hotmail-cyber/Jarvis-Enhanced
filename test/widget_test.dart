@@ -6,7 +6,7 @@ import 'package:private_agent/app.dart';
 import 'package:private_agent/models/skill.dart';
 import 'package:private_agent/models/task_step.dart';
 import 'package:private_agent/screens/settings/settings_screen.dart';
-import 'package:private_agent/services/valeria_tools_service.dart';
+import 'package:private_agent/services/jarvis_tools_service.dart';
 import 'package:private_agent/services/settings_service.dart';
 import 'package:private_agent/services/voice_service.dart';
 import 'package:private_agent/services/workflow_service.dart';
@@ -210,9 +210,9 @@ void main() {
 
     test('VoiceService sanitizes Valeria into natural spoken Valeria', () {
       final voice = VoiceService.instance;
-      expect(voice.sanitizeForSpeech('I am Valeria, sir.'), 'I am Valeria, sir.');
+      expect(voice.sanitizeForSpeech('I am J.A.R.V.I.S., sir.'), 'I am Valeria, sir.');
       expect(voice.sanitizeForSpeech('Hello J.A.R.V.I.S'), 'Hello Valeria');
-      expect(voice.sanitizeForSpeech('Welcome to VALERIA mode'), 'Welcome to Valeria mode');
+      expect(voice.sanitizeForSpeech('Welcome to JARVIS mode'), 'Welcome to Valeria mode');
     });
   });
 }
