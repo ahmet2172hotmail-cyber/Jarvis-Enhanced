@@ -36,6 +36,13 @@ class SettingsService extends ChangeNotifier {
     if (_prefs?.getBool('ai_use_system_prompt') != true) {
       await _prefs?.setBool('ai_use_system_prompt', true);
     }
+    // Migrate saved Gemini model IDs to the current fast Flash-Lite model.
+    if (provider == 'gemini' &&
+        (model == 'gemini-2.0-flash' ||
+            model == 'gemini-2.5-flash' ||
+            model == 'gemini-2.5-flash-lite')) {
+      await _prefs?.setString('ai_model', 'gemini-3.5-flash-lite');
+    }
   }
 
   // ------------------------------------------------------------------
