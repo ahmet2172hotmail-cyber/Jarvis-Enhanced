@@ -6,7 +6,7 @@ import 'package:private_agent/app.dart';
 import 'package:private_agent/models/skill.dart';
 import 'package:private_agent/models/task_step.dart';
 import 'package:private_agent/screens/settings/settings_screen.dart';
-import 'package:private_agent/services/jarvis_tools_service.dart';
+import 'package:private_agent/services/valeria_tools_service.dart';
 import 'package:private_agent/services/settings_service.dart';
 import 'package:private_agent/services/voice_service.dart';
 import 'package:private_agent/services/workflow_service.dart';
@@ -114,7 +114,7 @@ void main() {
     await tester.pumpWidget(const PrivateAgentApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Meet J.A.R.V.I.S.'), findsOneWidget);
+    expect(find.text('Meet Valeria'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
   });
 
@@ -155,13 +155,13 @@ void main() {
     expect(settings.model, 'qwen2.5:7b');
   });
 
-  group('JARVIS & Hermes Workflow tests', () {
+  group('VALERIA & Hermes Workflow tests', () {
     test('WorkflowService matches study, sleep, and cinema protocols', () async {
       SharedPreferences.setMockInitialValues({});
       final workflows = WorkflowService.instance;
       await workflows.init();
 
-      final studyMatch = workflows.findMatch('Jarvis I have to study for exams');
+      final studyMatch = workflows.findMatch('Valeria I have to study for exams');
       expect(studyMatch, isNotNull);
       expect(studyMatch!.id, 'study');
       expect(studyMatch.brightness, 0.45);
@@ -178,7 +178,7 @@ void main() {
       expect(cinemaMatch.volume, 0.70);
     });
 
-    test('SettingsService persists JARVIS configuration', () async {
+    test('SettingsService persists VALERIA configuration', () async {
       SharedPreferences.setMockInitialValues({});
       final settings = SettingsService.instance;
       await settings.init();
@@ -208,11 +208,11 @@ void main() {
       expect(dt.contains(DateTime.now().year.toString()), isTrue);
     });
 
-    test('VoiceService sanitizes J.A.R.V.I.S. into natural spoken Jarvis', () {
+    test('VoiceService sanitizes Valeria into natural spoken Valeria', () {
       final voice = VoiceService.instance;
-      expect(voice.sanitizeForSpeech('I am J.A.R.V.I.S., sir.'), 'I am Jarvis, sir.');
-      expect(voice.sanitizeForSpeech('Hello J.A.R.V.I.S'), 'Hello Jarvis');
-      expect(voice.sanitizeForSpeech('Welcome to JARVIS mode'), 'Welcome to Jarvis mode');
+      expect(voice.sanitizeForSpeech('I am Valeria, sir.'), 'I am Valeria, sir.');
+      expect(voice.sanitizeForSpeech('Hello J.A.R.V.I.S'), 'Hello Valeria');
+      expect(voice.sanitizeForSpeech('Welcome to VALERIA mode'), 'Welcome to Valeria mode');
     });
   });
 }
