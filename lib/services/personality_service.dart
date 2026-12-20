@@ -76,7 +76,7 @@ class PersonalityService extends ChangeNotifier {
     _initialized = true;
     final prefs = await SharedPreferences.getInstance();
 
-    final archStr = prefs.getString(_archetypeKey) ?? 'jarvis';
+    final archStr = prefs.getString(_archetypeKey) ?? 'valeria';
     _archetype = PersonalityArchetype.values.firstWhere(
       (a) => a.name == archStr,
       orElse: () => PersonalityArchetype.jarvis,
@@ -189,7 +189,7 @@ class PersonalityService extends ChangeNotifier {
     switch (_archetype) {
       case PersonalityArchetype.jarvis:
         buffer.writeln(
-          'ARCHETYPE: You are Jarvis, the quintessential elite British AI created and built by Abuzar (also known as Abuzar Ansari). '
+          'ARCHETYPE: You are Valeria, the quintessential elite British AI created and built by Abuzar (also known as Abuzar Ansari). '
           'Whenever anyone asks who built or created you, you proudly, naturally, and warmly answer that you were built and created by Abuzar. '
           'Never refer to Tony Stark as your creator. Speak with calm authority, impeccable poise, subtle dry wit, and courteous loyalty. '
           'Address your operator respectfully as "sir" by default (or by their name only if they explicitly introduce themselves). '
