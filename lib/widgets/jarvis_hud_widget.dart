@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/air_gesture_service.dart';
-import '../services/jarvis_service.dart';
+import '../services/valeria_service.dart';
 import '../services/macro_recorder_service.dart';
 import '../services/proactive_agent_service.dart';
 import '../services/settings_service.dart';
 import 'air_gestures_hud_widget.dart';
 import 'brain_dump_dialog.dart';
 
-/// Next-Generation Stark Industries J.A.R.V.I.S. 3D Hologram Consciousness Core.
+/// Next-Generation Stark Industries Valeria 3D Hologram Consciousness Core.
 ///
 /// Features:
 /// - Movie-accurate floating 3D spherical AI consciousness matrix from Iron Man / Avengers (jarvi.jpg).
@@ -597,7 +597,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                             ),
                             const SizedBox(width: 8),
 
-                            // 5. Screen Style (Jarvis vs Arc)
+                            // 5. Screen Style (Valeria vs Arc)
                             ListenableBuilder(
                               listenable: SettingsService.instance,
                               builder: (context, _) {
@@ -631,7 +631,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                                         ),
                                         const SizedBox(width: 5),
                                         Text(
-                                          isArc ? 'ARC' : 'JARVIS',
+                                          isArc ? 'ARC' : 'VALERIA',
                                           style: TextStyle(
                                             color: podColor,
                                             fontSize: 9.5,
@@ -860,7 +860,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                       Opacity(
                         opacity: (1.0 - goldFactor).clamp(0.0, 1.0),
                         child: Image.asset(
-                          'assets/images/jarvis_core_cyan.png',
+                          'assets/images/valeria_core_cyan.png',
                           width: sphereDiameter,
                           height: sphereDiameter,
                           fit: BoxFit.contain,
@@ -870,7 +870,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                       Opacity(
                         opacity: goldFactor.clamp(0.0, 1.0),
                         child: Image.asset(
-                          'assets/images/jarvis_core_gold.png',
+                          'assets/images/valeria_core_gold.png',
                           width: sphereDiameter,
                           height: sphereDiameter,
                           fit: BoxFit.contain,
@@ -1031,7 +1031,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   Opacity(
                     opacity: cyanOpacity,
                     child: Image.asset(
-                      'assets/images/jarvis_male_hologram.png',
+                      'assets/images/valeria_male_hologram.png',
                       width: avatarWidth,
                       height: avatarHeight,
                       fit: BoxFit.contain,
@@ -1043,7 +1043,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                     Opacity(
                       opacity: purpleOpacity,
                       child: Image.asset(
-                        'assets/images/jarvis_male_hologram_purple.png',
+                        'assets/images/valeria_male_hologram_purple.png',
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,
@@ -1055,7 +1055,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                     Opacity(
                       opacity: goldOpacity,
                       child: Image.asset(
-                        'assets/images/jarvis_male_hologram_gold.png',
+                        'assets/images/valeria_male_hologram_gold.png',
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,
