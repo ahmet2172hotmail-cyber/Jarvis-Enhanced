@@ -147,7 +147,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               Icon(Icons.check_circle_outline, color: Colors.greenAccent, size: 20),
               SizedBox(width: 10),
-              Text('Telegram configuration saved & reloaded'),
+              Text('Telegram ayarları kaydedildi ve yenilendi'),
             ],
           ),
           duration: const Duration(seconds: 2),
@@ -171,7 +171,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               Icon(Icons.check_circle_outline, color: Colors.greenAccent, size: 20),
               SizedBox(width: 10),
-              Text('AI provider settings saved successfully'),
+              Text('Yapay zekâ ayarları başarıyla kaydedildi'),
             ],
           ),
           duration: const Duration(seconds: 2),
@@ -357,7 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 18),
           GlassTextField(
             controller: _baseUrlController,
-            labelText: 'Base URL',
+            labelText: 'Sunucu adresi',
             hintText: 'https://api.example.com/v1',
             prefixIcon: const Icon(Icons.link_rounded, size: 20),
             keyboardType: TextInputType.url,
@@ -365,7 +365,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           GlassTextField(
             controller: _apiKeyController,
-            labelText: 'API key',
+            labelText: 'API anahtarı',
             obscureText: _obscureKey,
             prefixIcon: const Icon(Icons.vpn_key_outlined, size: 20),
             suffixIcon: IconButton(
@@ -380,7 +380,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           GlassTextField(
             controller: _modelController,
             labelText: 'Model',
-            hintText: 'deepseek-chat',
+            hintText: 'gemini-3.5-flash-lite',
             prefixIcon: const Icon(Icons.psychology_outlined, size: 20),
           ),
           const SizedBox(height: 16),
@@ -768,7 +768,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           GlassTextField(
             controller: _tokenController,
-            labelText: 'Telegram Bot Token (from @BotFather)',
+            labelText: 'Telegram bot anahtarı (@BotFather’dan)',
             obscureText: _obscureToken,
             prefixIcon: const Icon(Icons.key_outlined, size: 20),
             suffixIcon: IconButton(
@@ -782,7 +782,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           GlassTextField(
             controller: _chatsController,
-            labelText: 'Allowed Chat IDs',
+            labelText: 'İzin verilen sohbet kimlikleri',
             hintText: 'Virgülle ayırın (otomatik eşleştirme için boş bırakın)',
             prefixIcon: const Icon(Icons.group_outlined, size: 20),
           ),
