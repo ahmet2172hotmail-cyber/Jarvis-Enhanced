@@ -93,7 +93,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(width: 10),
             const Text(
-              'Valeria',
+              'Jarvis',
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
@@ -105,16 +105,16 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
         children: [
-          _sectionTitle('VALERIA Arayüzü (HUD Görünümü)'),
+          _sectionTitle('Jarvis arayüzü (HUD görünümü)'),
           _screenStyleCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('Always-On Voice & Speech Synthesis'),
+          _sectionTitle('Sürekli dinleme ve konuşma sesi'),
           _voiceCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('Personality & Emotional Intelligence'),
+          _sectionTitle('Kişilik ve duygusal zekâ'),
           _personalityCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('Self-Evolving Workflows (Hermes Engine)'),
+          _sectionTitle('Gelişen otomasyonlar (Hermes motoru)'),
           _workflowsCard(theme),
           const SizedBox(height: 20),
           _sectionTitle('🛡️ Sentry Mode (Tactical Anti-Theft Watchdog)'),
@@ -144,10 +144,10 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           _sectionTitle('🗣️ Proactive Autonomous Voice & Scheduled Nudges'),
           _proactiveVoiceCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('Memory & Privacy Governance'),
+          _sectionTitle('Hafıza ve gizlilik'),
           _privacyCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('Hermes Self-Evolving Context (SOUL, USER, AGENT)'),
+          _sectionTitle('Hermes hafıza dosyaları (SOUL, USER, AGENT)'),
           _hermesEvolutionCard(theme),
         ],
       ),
@@ -203,12 +203,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Valeria Ekran Modu',
+                        'Jarvis ekran modu',
                         style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Valeria modunun holografik görünümünü seçin',
+                        'Jarvis hologram görünümünü seçin',
                         style: TextStyle(
                           fontSize: 12,
                           color: theme.colorScheme.onSurfaceVariant,
@@ -226,7 +226,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   child: _screenStyleOption(
                     theme: theme,
                     title: 'Arc Reactor',
-                    subtitle: '3D Spherical Core & Gyroscope',
+                    subtitle: '3B küresel çekirdek ve jiroskop',
                     icon: Icons.blur_circular_rounded,
                     isSelected: currentStyle == JarvisScreenStyle.arcReactor,
                     onTap: () async {
@@ -239,8 +239,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 Expanded(
                   child: _screenStyleOption(
                     theme: theme,
-                    title: 'Valeria',
-                    subtitle: '3D Iron Man Hologram Suit',
+                    title: 'Jarvis',
+                    subtitle: '3B hologram görünümü',
                     icon: Icons.accessibility_new_rounded,
                     isSelected: currentStyle == JarvisScreenStyle.jarvis,
                     onTap: () async {
@@ -364,7 +364,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
-                'Valeria modu: arka planda dinler ve "Valeria" seslenişiyle uyanır.',
+                'Jarvis modu arka planda dinler ve "Jarvis" seslenişiyle uyanır.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.jarvisAlwaysOn,
@@ -405,7 +405,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Valeria yanıtları için stüdyo kalitesinde konuşma sesini seçin.',
+              'Jarvis yanıtları için konuşma sesini seçin.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -449,7 +449,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 const SizedBox(width: 10),
                 IconButton.filledTonal(
-                  tooltip: 'Test voice',
+                  tooltip: 'Sesi dene',
                   icon: const Icon(Icons.volume_up_rounded, size: 22),
                   onPressed: () async {
                     await VoiceService.instance.speak(
@@ -498,17 +498,17 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 ButtonSegment(
                   value: PersonalityArchetype.companion,
-                  label: Text('Friend', style: TextStyle(fontSize: 11)),
+                  label: Text('Arkadaş canlısı', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.favorite_outline, size: 16),
                 ),
                 ButtonSegment(
                   value: PersonalityArchetype.cyberpunk,
-                  label: Text('Cyber', style: TextStyle(fontSize: 11)),
+                  label: Text('Teknolojik', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.terminal, size: 16),
                 ),
                 ButtonSegment(
                   value: PersonalityArchetype.executive,
-                  label: Text('Exec', style: TextStyle(fontSize: 11)),
+                  label: Text('Profesyonel', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.business_center_outlined, size: 16),
                 ),
               ],
@@ -528,15 +528,15 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               segments: const [
                 ButtonSegment(
                   value: FormalityLevel.casual,
-                  label: Text('Casual', style: TextStyle(fontSize: 12)),
+                  label: Text('Samimi', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: FormalityLevel.balanced,
-                  label: Text('Balanced', style: TextStyle(fontSize: 12)),
+                  label: Text('Dengeli', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: FormalityLevel.formal,
-                  label: Text('Formal', style: TextStyle(fontSize: 12)),
+                  label: Text('Resmî', style: TextStyle(fontSize: 12)),
                 ),
               ],
               selected: {personality.formality},
@@ -555,15 +555,15 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               segments: const [
                 ButtonSegment(
                   value: HumorLevel.none,
-                  label: Text('None', style: TextStyle(fontSize: 12)),
+                  label: Text('Yok', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: HumorLevel.subtle,
-                  label: Text('Subtle', style: TextStyle(fontSize: 12)),
+                  label: Text('Hafif', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: HumorLevel.high,
-                  label: Text('High Wit', style: TextStyle(fontSize: 12)),
+                  label: Text('Esprili', style: TextStyle(fontSize: 12)),
                 ),
               ],
               selected: {personality.humor},
@@ -708,7 +708,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           if (mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('Triggered ${wf.name}'),
+                                content: Text('${wf.name} başlatıldı'),
                                 duration: const Duration(seconds: 2),
                                 behavior: SnackBarBehavior.floating,
                               ),
@@ -716,7 +716,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           }
                         },
                         child:
-                            const Text('Test', style: TextStyle(fontSize: 12)),
+                            const Text('Dene', style: TextStyle(fontSize: 12)),
                       ),
                     ],
                   ),
@@ -843,7 +843,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     child: Text(
                       hasTelegram
                           ? 'Telegram Uplink: Connected (Chat ID: $ownerChat)'
-                          : 'Telegram Uplink: Not paired. Configure in Settings for photo dispatch.',
+                          : 'Telegram eşleştirilmedi. Fotoğraf göndermek için Ayarlar bölümünden yapılandırın.',
                       style: TextStyle(
                         fontSize: 11,
                         color: hasTelegram ? Colors.greenAccent : Colors.amber,
@@ -932,7 +932,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     minimumSize: Size.zero,
                   ),
                   icon: const Icon(Icons.open_in_new, size: 14),
-                  label: const Text('Toggle', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                  label: const Text('Aç/Kapat', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                   onPressed: () async {
                     if (await FlutterOverlayWindow.isActive()) {
                       await FlutterOverlayWindow.closeOverlay();
@@ -943,7 +943,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       }
                       await FlutterOverlayWindow.showOverlay(
                         enableDrag: true,
-                        overlayTitle: 'Valeria HUD',
+                        overlayTitle: 'Jarvis HUD',
                         overlayContent: 'Stark Arc Reactor Core Active',
                         flag: OverlayFlag.defaultFlag,
                         visibility: NotificationVisibility.visibilityPublic,
@@ -1025,7 +1025,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Valeria no longer navigates phone settings or taps the screen for routine diagnostic tasks. Hardware specifications, top launcher applications, screen time statistics, and file system creation execute via direct Android APIs.',
+              'Jarvis rutin tanılama işlemleri için telefon ayarlarında gezinmek zorunda değildir. Donanım bilgileri, sık kullanılan uygulamalar, ekran süresi ve dosya işlemleri Android API üzerinden yürütülür.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -1038,7 +1038,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               children: [
                 OutlinedButton.icon(
                   icon: const Icon(Icons.memory, size: 14),
-                  label: const Text('Check Specs', style: TextStyle(fontSize: 11)),
+                  label: const Text('Özellikleri kontrol et', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await SystemDiagnosticsService.instance.getDiagnosticsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1051,7 +1051,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.apps, size: 14),
-                  label: const Text('Top Apps', style: TextStyle(fontSize: 11)),
+                  label: const Text('En çok kullanılanlar', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await AppUsageService.instance.getInstalledAppsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1064,7 +1064,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.pie_chart_outline, size: 14),
-                  label: const Text('Screen Time', style: TextStyle(fontSize: 11)),
+                  label: const Text('Ekran süresi', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await AppUsageService.instance.getTopUsedAppsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1077,7 +1077,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.note_add_outlined, size: 14),
-                  label: const Text('Write Song File', style: TextStyle(fontSize: 11)),
+                  label: const Text('Şarkı dosyası oluştur', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     const song = 'Electric Horizons by Valeria\nNeon pulses through the titanium frame...';
                     final res = await PhoneStorageService.instance.createFile(
@@ -1089,7 +1089,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     await VoiceService.instance.speak('I have created song.txt directly in your Download folder, sir.');
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(res['success'] == true ? msg : 'Error: ${res['message']}')),
+                        SnackBar(content: Text(res['success'] == true ? msg : 'Hata: ${res['message']}')),
                       );
                     }
                   },
@@ -1117,7 +1117,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Valeria Görsel Algılama',
+                'Jarvis görsel algılama',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
@@ -1143,7 +1143,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     : const Icon(Icons.remove_red_eye_outlined, size: 18),
                 label: Text(vision.isInspecting
                     ? 'Scanning Optical Target...'
-                    : 'Valeria Görsel Algılama Testi'),
+                    : 'Görsel algılamayı dene'),
                 onPressed: vision.isInspecting
                     ? null
                     : () async {
@@ -1255,8 +1255,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.pan_tool_outlined, color: cyan),
-              title: const Text('Iron Man Zero-Touch Air Gestures'),
-              subtitle: const Text('Wave or hover hand above proximity sensor to skip, pause, or screenshot'),
+              title: const Text('Temassız el hareketleri'),
+              subtitle: const Text('Yakınlık sensörünün üzerinde el hareketi yaparak geçin, duraklatın veya ekran görüntüsü alın.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: cyan.withValues(alpha: 0.15),
@@ -1270,7 +1270,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const AirGesturesHudWidget(),
                   );
                 },
-                child: const Text('Air HUD'),
+                child: const Text('Hava hareketleri'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1279,8 +1279,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.bolt, color: Color(0xFFFFD54F)),
-              title: const Text('Arc Reactor Charging Telemetry'),
-              subtitle: const Text('Cinematic glowing HUD & vocal wattage telemetry upon charger connection'),
+              title: const Text('Şarj durumu göstergesi'),
+              subtitle: const Text('Şarj bağlantısında görsel ve sesli şarj bilgisi.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFD54F).withValues(alpha: 0.15),
@@ -1294,7 +1294,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const ArcReactorChargingDialog(),
                   );
                 },
-                child: const Text('Test HUD'),
+                child: const Text('Arayüzü dene'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1303,8 +1303,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.translate, color: Color(0xFF64B5F6)),
-              title: const Text('Polyglot Diplomat (Live Translator)'),
-              subtitle: const Text('Two-way real-time voice interpreter between 14+ international languages'),
+              title: const Text('Canlı sesli çeviri'),
+              subtitle: const Text('14’ten fazla dil arasında çift yönlü anlık sesli çeviri.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF64B5F6).withValues(alpha: 0.15),
@@ -1318,7 +1318,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const PolyglotDiplomatDialog(),
                   );
                 },
-                child: const Text('Translate'),
+                child: const Text('Çevir'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1327,7 +1327,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.lock_person_outlined, color: Colors.redAccent),
-              title: const Text('"Code Black" Deceptive Lockout'),
+              title: const Text('Acil kilitleme modu'),
               subtitle: const Text('Simulates catastrophic kernel panic. Unlock: 4 taps in top-right corner or voice override'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
