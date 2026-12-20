@@ -129,7 +129,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Select the Ollama provider chip (fills the default model).
-    await tester.tap(find.text('Ollama (local)'));
+    await tester.tap(find.text('Ollama (yerel)'));
     await tester.pumpAndSettle();
     expect(find.text('llama3.2'), findsOneWidget);
 
