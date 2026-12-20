@@ -12,7 +12,7 @@ import 'package:private_agent/services/finance_tracking_service.dart';
 import 'package:private_agent/services/form_filling_service.dart';
 import 'package:private_agent/services/hermes_evolution_service.dart';
 import 'package:private_agent/services/inbox_service.dart';
-import 'package:private_agent/services/valeria_service.dart';
+import 'package:private_agent/services/jarvis_service.dart';
 import 'package:private_agent/services/macro_recorder_service.dart';
 import 'package:private_agent/services/message_drafting_service.dart';
 import 'package:private_agent/services/notes_knowledge_service.dart';
