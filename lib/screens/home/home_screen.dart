@@ -168,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Speech recognition unavailable — check microphone permission.',
+            'Ses tanıma kullanılamıyor. Mikrofon iznini kontrol edin.',
           ),
         ),
       );
@@ -192,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           alignment: OverlayAlignment.centerRight,
           flag: OverlayFlag.defaultFlag,
           overlayTitle: 'Jarvis',
-          overlayContent: 'Agent bubble active',
+          overlayContent: 'Jarvis balonu etkin',
           enableDrag: true,
           positionGravity: PositionGravity.auto,
         );
@@ -333,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   child: CircularProgressIndicator(strokeWidth: 2.5),
                 ),
                 title: Text(
-                  _executor.currentGoal ?? 'Running task…',
+                  _executor.currentGoal ?? 'Görev çalışıyor…',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -350,11 +350,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ListTile(
               leading: const Icon(Icons.add_comment_outlined),
               title: const Text(
-                'New chat',
+                'Yeni sohbet',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Clear the live transcript',
+                'Canlı konuşma metnini temizle',
                 style: TextStyle(fontSize: 11),
               ),
               enabled: !_executor.isBusy,
@@ -367,7 +367,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
               child: Text(
-                'PRODUCTIVITY SUITE',
+                'ÜRETKENLİK ARAÇLARI',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -416,7 +416,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               leading: const Icon(Icons.alt_route_rounded, color: Color(0xFF00E5FF)),
               title: const Text('Çoklu görev yönetimi', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
               subtitle: const Text(
-                'Chaotic Brain Dump parallel engine',
+                'Çoklu görev düzenleyici',
                 style: TextStyle(fontSize: 11),
               ),
               onTap: () {
@@ -432,7 +432,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
               child: Text(
-                'RECENT SESSIONS',
+                'SON OTURUMLAR',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -445,7 +445,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                 child: Text(
-                  'No saved sessions yet.\nRun a task and it will appear here.',
+                  'Henüz kayıtlı oturum yok.\nBir görev başlattığınızda burada görünecek.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     height: 1.5,
@@ -522,7 +522,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Accessibility service is off',
+                    'Erişilebilirlik hizmeti kapalı',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
@@ -583,7 +583,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _executor.isPaused ? 'Paused' : 'Running task',
+                    _executor.isPaused ? 'Duraklatıldı' : 'Görev çalışıyor',
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
@@ -659,8 +659,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 const SizedBox(height: 18),
                 Text(
                   isAgent
-                      ? 'Autonomous Phone Agent'
-                      : 'Private AI Assistant',
+                      ? 'Otomatik telefon asistanı'
+                      : 'Kişisel yapay zekâ asistanı',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.3,
@@ -672,7 +672,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ? '“Open WhatsApp and message Mom”\n'
                             '“Play Closer on YouTube”\n'
                             '“Open Settings and show storage info”'
-                      : 'Ask anything — questions, ideas, coding, or writing.\n'
+                      : 'Aklınıza geleni sorun: bilgi, fikir, kod veya yazı.\n'
                             'Telefonu otomatik kontrol etmek için Ajan veya Jarvis moduna geçin.',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
@@ -687,10 +687,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   runSpacing: 8,
                   alignment: WrapAlignment.center,
                   children: [
-                    _suggestionChip('“What’s flying above me?”', () => _submit("What's flying above me?"), theme),
-                    _suggestionChip('“Activate air gestures”', () => _submit("Activate air gestures"), theme),
-                    _suggestionChip('“Who is on my Wi-Fi?”', () => _submit("Scan devices on my wifi"), theme),
-                    _suggestionChip('“Play Closer on YouTube”', () => _submit("Play Closer on YouTube"), theme),
+                    _suggestionChip('“Üzerimden ne uçuyor?”', () => _submit("What's flying above me?"), theme),
+                    _suggestionChip('“Hava hareketlerini aç”', () => _submit("Activate air gestures"), theme),
+                    _suggestionChip('“Wi-Fi ağıma kim bağlı?”', () => _submit("Scan devices on my wifi"), theme),
+                    _suggestionChip('“YouTube’da müzik aç”', () => _submit("Play Closer on YouTube"), theme),
                   ],
                 ),
               ],
@@ -779,8 +779,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         style: const TextStyle(fontSize: 14),
                         decoration: InputDecoration(
                           hintText: _busy
-                              ? (isAgent ? 'Agent is executing…' : 'Thinking…')
-                              : (isAgent ? 'Describe a phone task…' : 'Ask anything…'),
+                              ? (isAgent ? 'Ajan işlemi yürütüyor…' : 'Düşünüyor…')
+                              : (isAgent ? 'Yapılacak telefon işlemini yazın…' : 'Bir şey sorun…'),
                           hintStyle: TextStyle(
                             fontSize: 13.5,
                             color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
@@ -952,7 +952,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
-                            'Tasks & To-Do Tracking',
+                            'Görev ve yapılacaklar',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -1050,7 +1050,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                     ),
                                   ),
                                   subtitle: Text(
-                                    'Priority: ${item.priority.name.toUpperCase()}',
+                                    'Öncelik: ${item.priority.name.toUpperCase()}',
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: item.priority == TodoPriority.high
@@ -1112,7 +1112,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
-                            'Calendar & Reminders',
+                            'Takvim ve hatırlatıcılar',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
