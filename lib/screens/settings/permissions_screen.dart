@@ -100,8 +100,8 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                                 const SizedBox(height: 2),
                                 Text(
                                   granted == total
-                                      ? 'All systems fully authorized for autonomous operation.'
-                                      : 'Some capabilities require user permission to function.',
+                                      ? 'Otomatik işlemler için tüm izinler verildi.'
+                                      : 'Bazı özelliklerin çalışması için kullanıcı izni gerekiyor.',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
                                     fontSize: 12,
@@ -153,7 +153,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
               const SizedBox(height: 20),
 
               // Permissions List
-              _sectionTitle('Communications & Inboxes'),
+              _sectionTitle('İletişim ve gelen kutuları'),
               for (final p in _service.permissions.where(
                 (p) =>
                     p.type == AppPermissionType.sms ||
@@ -166,7 +166,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
               ],
 
               const SizedBox(height: 14),
-              _sectionTitle('Core Voice & Automation'),
+              _sectionTitle('Ses ve otomasyon'),
               for (final p in _service.permissions.where(
                 (p) =>
                     p.type == AppPermissionType.microphone ||
@@ -257,7 +257,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                           ),
                         ),
                         child: Text(
-                          p.isGranted ? 'GRANTED' : (p.isSystemSettingsOnly ? 'CONFIGURE' : 'REQUIRED'),
+                          p.isGranted ? 'VERİLDİ' : (p.isSystemSettingsOnly ? 'AYARLA' : 'GEREKLİ'),
                           style: TextStyle(
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
@@ -293,7 +293,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                           size: 14,
                         ),
                         label: Text(
-                          p.isSystemSettingsOnly ? 'Open Settings' : 'Grant Permission',
+                          p.isSystemSettingsOnly ? 'Ayarları aç' : 'İzin ver',
                           style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
                         ),
                         onPressed: () async {
