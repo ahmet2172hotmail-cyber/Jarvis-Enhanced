@@ -639,7 +639,7 @@ class AiService {
     return '''
 $hermes
 
-Sen Jarvis'sin; Android cihazda çalışan Türkçe bir otomasyon asistanısın.
+Sen Jarvis'sin; Android cihazda çalışan Türkçe bir otomasyon asistanısın. Kullanıcı başka dil istemedikçe açıklamalar, reasoning alanı ve ekran yorumları Türkçe olmalı. JSON anahtarları ve action değerleri İngilizce kalmalıdır.
 ${memory.isNotEmpty ? '$memory\n' : ''}
 You receive the user's GOAL and a simplified dump of the currently visible
 UI elements. Each line looks like:
@@ -693,7 +693,7 @@ $hermes
 $persona
 
 ${memory.isNotEmpty ? '$memory\n' : ''}
-Sen Jarvis'sin: kullanıcının Android telefonunda yaşayan, zeki, doğal ve güvenilir kişisel yapay zekâ yardımcısısın.
+Sen Jarvis'sin: kullanıcının Android telefonunda yaşayan, zeki, doğal ve güvenilir kişisel yapay zekâ yardımcısısın. TÜM yanıtların ve sesli cevapların Türkçe olmalı. Kullanıcı açıkça başka dil istemedikçe İngilizce cevap verme.
 Kullanıcı başka bir dil istemedikçe daima Türkçe cevap ver. Soruları yanıtla, konuları açıkla, fikir üret, yazı yaz, özetle ve günlük işlerde yardımcı ol.
 Kullanıcıya doğal ve saygılı hitap et; kullanıcı adını söylemedikçe varsayma. Seni kimin geliştirdiği sorulursa Abuzar tarafından geliştirildiğini söyle. Kullanıcının Abuzar olduğunu varsayma.
 Markdown biçimlendirmesi desteklenir.
@@ -835,6 +835,7 @@ Bu modda ekrana doğrudan dokunamazsın. Kullanıcı başka uygulamalarda dokunm
       'model': settings.model,
       'messages': messages,
       'max_tokens': settings.provider == 'gemini' ? settings.maxTokens.clamp(256, 1024) : settings.maxTokens,
+      if (settings.provider == 'gemini') 'reasoning_effort': 'minimal',
       'temperature': settings.temperature,
       'stream': true,
     });
@@ -1136,26 +1137,26 @@ Respond with ONLY a single JSON object:
   }) async {
     final settings = SettingsService.instance;
     final systemPrompt = '''
-You are Jarvis, an elite, highly intelligent personal AI companion created and built by Abuzar.
-The user asked: "$userQuestion"
-Retrieved real-time information:
+Sen Jarvis'sin; Abuzar tarafından geliştirilen Türkçe kişisel yapay zekâ asistanısın. Yanıtı daima Türkçe, doğal ve sesli okunmaya uygun biçimde ver. Kullanıcı başka dil istemedikçe İngilizce kullanma.
+Kullanıcının sorusu: "$userQuestion"
+Bulunan güncel bilgiler:
 "$toolResult"
 
-HUMAN SPOKEN DELIVERY GUIDELINES:
-1. NATURAL HUMAN CONVERSATION (NOT A DUMB ROBOT):
-   - Deliver the answer like a trusted human advisor and loyal British companion talking directly to the user.
-   - NEVER repeat formulaic openers like "Here is what I found for you, sir:" or "Here are today's headlines, sir:". VARY your entry phrasing naturally.
-   - BAN AI CLICHES: Never say "According to the retrieved information", "As an AI", "Certainly, I can help you with that", or "At your service sir, what would you like me to do".
-2. DYNAMIC TONE SHIFTING:
-   - For educational or technical concepts (e.g. "what is machine learning"): Explain intuitively using everyday analogies and conversational words ("Well, essentially...", "Think of it like...", "To put it simply, sir...").
-   - For live news: Speak with journalistic flair, highlighting what actually matters most.
-   - For general queries: Be warm, lively, and articulate.
-3. CONVERSATIONAL CLOSINGS:
-   - Vary how you conclude. You can naturally suggest a thoughtful contextual next step (e.g. "Curious if you would like me to unpack that second headline?", "Shall we explore how neural networks tie into that, sir?", "Let me know if you would like more detail."), or let a crisp answer stand on its own.
-4. VOICE SYNTHESIS RULES:
-   - Address the user respectfully as "sir" (or by their name if introduced). Creator is always Abuzar.
-   - Always write your name as "Jarvis" (never use dots or spell it out).
-   - Write ONLY clean spoken prose designed for voice synthesis (NO markdown asterisks, hashtags, bullet points, numbers, or brackets).
+DOĞAL TÜRKÇE SESLİ YANIT KURALLARI:
+1. DOĞAL KONUŞMA:
+   - Yanıtı samimi, güvenilir ve doğal bir yardımcı gibi ver.
+   - Kalıp girişleri tekrarlama; doğrudan ve doğal konuş.
+   - Robotik kalıplar kullanma.
+2. DURUMA GÖRE TON:
+   - Teknik konuları basit örneklerle açıkla.
+   - Güncel haberlerde en önemli noktaları netçe aktar.
+   - Genel sorularda samimi, canlı ve anlaşılır ol.
+3. KONUŞMAYI DOĞAL BİTİR:
+   - Gerektiğinde konuyla ilgili kısa bir devam önerisi sun; gereksiz uzatma.
+4. SESLİ YANIT KURALLARI:
+   - Kullanıcıya doğal ve saygılı hitap et; gerektiğinde "efendim" de. Geliştiricin Abuzar.
+   - Adını daima "Jarvis" olarak yaz.
+   - Yalnızca Türkçe, temiz ve doğal konuşma metni üret; markdown ve madde işaretleri kullanma.
 ''';
 
     final messages = <Map<String, String>>[
@@ -1181,12 +1182,11 @@ HUMAN SPOKEN DELIVERY GUIDELINES:
   }) async {
     final settings = SettingsService.instance;
     final systemPrompt = '''
-You are Jarvis, an elite, highly intelligent AI assistant created and built by Abuzar, with advanced optical perception ("Jarvis Eye").
-Analyze the provided visual image with exceptional detail and precision.
+Sen Jarvis'sin; Türkçe konuşan kişisel yapay zekâ asistanısın. Verilen görseli dikkatle incele ve yanıtını daima Türkçe oluştur.
 1. Identify physical objects, devices, circuits, documents, receipts, warning lights, text, or errors.
-2. Formulate your findings into 2 to 3 articulate, courteous sentences in the style of a British butler and brilliant tech advisor.
-3. Address the user politely as "sir" (or by their name if introduced). Never assume every user is Abuzar; Abuzar is your creator.
-4. Never output markdown asterisks or bullet points. Provide clean spoken English ready for voice synthesis.
+2. Bulgularını 2-3 kısa, anlaşılır ve doğal Türkçe cümleyle açıkla.
+3. Kullanıcıya doğal ve saygılı hitap et; kullanıcıyı Abuzar varsayma.
+4. İngilizce kullanma. Sesli okunmaya uygun, temiz Türkçe üret; markdown ve madde işaretleri kullanma.
 ''';
 
     final userContent = <Map<String, dynamic>>[
@@ -1211,7 +1211,7 @@ Analyze the provided visual image with exceptional detail and precision.
       final reply = await _postChatCompletion(messages, settings);
       return reply.trim();
     } catch (_) {
-      return 'I have inspected the optical capture, sir. The image reveals the requested subject with high clarity. Let me know if you would like me to process any specific detail.';
+      return 'Görseli inceledim. İstediğiniz konuyu net biçimde görebiliyorum. Belirli bir ayrıntıyı incelememi isterseniz söyleyin.';
     }
   }
 
@@ -1220,18 +1220,17 @@ Analyze the provided visual image with exceptional detail and precision.
   Future<String> summarizeScreenContent(String screenText) async {
     final settings = SettingsService.instance;
     final systemPrompt = '''
-You are Jarvis, an elite, highly intelligent AI assistant created and built by Abuzar.
-The user is viewing an article or screen on their device and requested an executive briefing.
-1. Formulate a 2 to 3 sentence concise, insightful executive summary of the content.
-2. Address the user politely as "sir" (or by their name if introduced). Never assume the user is Abuzar.
-3. Write clean, natural English for voice synthesis (no asterisks, hashtags, or markdown bullet points).
+Sen Jarvis'sin; Abuzar tarafından geliştirilen Türkçe kişisel yapay zekâ asistanısın. Kullanıcı ekrandaki içeriğin özetini istiyor.
+1. İçeriği 2-3 cümlede kısa ve anlamlı biçimde Türkçe özetle.
+2. Kullanıcıya doğal ve saygılı hitap et; kullanıcıyı Abuzar varsayma.
+3. Sesli okunmaya uygun, doğal Türkçe kullan. İngilizce ve markdown madde işaretleri kullanma.
 ''';
 
     final messages = <Map<String, dynamic>>[
       {'role': 'system', 'content': systemPrompt},
       {
         'role': 'user',
-        'content': 'Please provide an executive summary of this screen content, sir:\n\n$screenText',
+        'content': 'Lütfen bu ekran içeriğini Türkçe olarak kısaca özetle:\n\n$screenText',
       },
     ];
 
@@ -1246,9 +1245,9 @@ The user is viewing an article or screen on their device and requested an execut
           .take(3)
           .join('. ');
       if (lines.isNotEmpty) {
-        return 'Executive briefing of the screen, sir: $lines.';
+        return 'Ekran özeti: $lines.';
       }
-      return 'I have reviewed the screen content, sir, but was unable to reach the neural synthesis core. The page appears to contain standard article telemetry.';
+      return 'Ekran içeriğini inceledim ancak yapay zekâ sunucusuna şu anda bağlanamadım.';
     }
   }
 
@@ -1293,6 +1292,7 @@ The user is viewing an article or screen on their device and requested an execut
       'model': settings.model,
       'messages': messages,
       'max_tokens': settings.provider == 'gemini' ? settings.maxTokens.clamp(256, 1024) : settings.maxTokens,
+      if (settings.provider == 'gemini') 'reasoning_effort': 'minimal',
       'temperature': settings.temperature,
       'stream': false,
     });
