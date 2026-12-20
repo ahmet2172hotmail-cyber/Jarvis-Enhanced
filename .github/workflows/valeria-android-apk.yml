@@ -1,4 +1,4 @@
-name: Build Valeria Android APK
+name: Build Jarvis Android APK
 
 on:
   push:
