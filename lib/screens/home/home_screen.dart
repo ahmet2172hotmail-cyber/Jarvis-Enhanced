@@ -191,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           width: 120,
           alignment: OverlayAlignment.centerRight,
           flag: OverlayFlag.defaultFlag,
-          overlayTitle: 'PrivateAgent',
+          overlayTitle: 'Jarvis',
           overlayContent: 'Agent bubble active',
           enableDrag: true,
           positionGravity: PositionGravity.auto,
@@ -201,7 +201,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Overlay error: $e')));
+        ).showSnackBar(SnackBar(content: Text('Yüzen pencere hatası: $e')));
       }
     }
     await _refreshStates();
@@ -308,7 +308,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'PrivateAgent',
+                    'Jarvis',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.5,
@@ -1164,7 +1164,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         label: const Text('Telefon takvimini aç', style: TextStyle(fontSize: 12)),
                         onPressed: () async {
                           await calendar.openNativeCalendarInsert(
-                            title: 'New Schedule',
+                            title: 'Yeni etkinlik',
                             beginTime: DateTime.now().add(const Duration(hours: 1)),
                           );
                         },
@@ -1285,7 +1285,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         const SizedBox(width: 8),
                         IconButton.filled(
                           icon: const Icon(Icons.note_add_outlined, size: 20),
-                          tooltip: 'New note',
+                          tooltip: 'Yeni not',
                           onPressed: () => _createNoteDialog(context, () {
                             setModalState(() {});
                             setState(() {});
@@ -1302,7 +1302,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           ? const Center(
                               child: Padding(
                                 padding: EdgeInsets.all(24),
-                                child: Text('No notes found.'),
+                                child: Text('Not bulunamadı.'),
                               ),
                             )
                           : ListView.builder(
@@ -1357,13 +1357,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           children: [
             TextField(
               controller: titleCtrl,
-              decoration: const InputDecoration(labelText: 'Title'),
+              decoration: const InputDecoration(labelText: 'Başlık'),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: contentCtrl,
               maxLines: 4,
-              decoration: const InputDecoration(labelText: 'Content'),
+              decoration: const InputDecoration(labelText: 'İçerik'),
             ),
           ],
         ),
@@ -1378,7 +1378,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               final content = contentCtrl.text.trim();
               if (content.isNotEmpty) {
                 await NotesKnowledgeService.instance.addNote(
-                  title: title.isEmpty ? 'Untitled Note' : title,
+                  title: title.isEmpty ? 'Başlıksız not' : title,
                   content: content,
                 );
                 if (ctx.mounted) Navigator.of(ctx).pop();
