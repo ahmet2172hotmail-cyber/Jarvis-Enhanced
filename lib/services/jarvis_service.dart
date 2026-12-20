@@ -30,7 +30,7 @@ import 'floating_copilot_service.dart';
 import 'form_filling_service.dart';
 import 'hermes_evolution_service.dart';
 import 'inbox_service.dart';
-import 'valeria_tools_service.dart';
+import 'jarvis_tools_service.dart';
 import 'macro_recorder_service.dart';
 import 'message_drafting_service.dart';
 import 'multi_task_service.dart';
