@@ -58,7 +58,7 @@ import 'vision_perception_service.dart';
 import 'voice_service.dart';
 import 'workflow_service.dart';
 
-/// Active operational phase of VALERIA.
+/// Jarvis çalışma aşaması.
 enum JarvisPhase {
   idle, // Standby, listening for wake word or prompt
   listening, // Actively recording user speech
@@ -67,7 +67,7 @@ enum JarvisPhase {
   speaking, // Vocalizing audio reply via TTS
 }
 
-/// Central controller for VALERIA Mode:
+/// Jarvis modunun merkezi denetleyicisi:
 /// - Always-On hands-free voice assistant with Wake Words ("Hey Valeria", "Hello Valeria", "Valeria")
 /// - Ignores ambient room chatter in standby until wake word is recognized
 /// - Active conversational continuation window for hands-free follow-up queries
@@ -93,10 +93,10 @@ class JarvisService extends ChangeNotifier {
   String _lastUserSpeech = '';
   String get lastUserSpeech => _lastUserSpeech;
 
-  String _lastJarvisSpeech = 'Merhaba efendim. Bana Valeria diye seslenebilirsin.';
+  String _lastJarvisSpeech = 'Merhaba efendim. Ben Jarvis.';
   String get lastJarvisSpeech => _lastJarvisSpeech;
 
-  String _statusMessage = 'BEKLEME // "VALERIA" DİYE SESLEN';
+  String _statusMessage = 'BEKLEME // "JARVIS" DİYE SESLEN';
   String get statusMessage => _statusMessage;
 
   String? _currentTaskGoal;
@@ -139,7 +139,7 @@ class JarvisService extends ChangeNotifier {
   void _broadcastOverlayState() {
     try {
       FlutterOverlayWindow.shareData(jsonEncode({
-        'type': 'valeria_state',
+        'type': 'jarvis_state',
         'phase': _phase.name,
         'status': _statusMessage,
         'lastSpeech': _lastJarvisSpeech,
