@@ -88,7 +88,7 @@ void main() {
 
       final jarvisPrompt = personality.buildPersonaPrompt('Please help me quickly');
       expect(jarvisPrompt, contains('KİŞİLİK: Sen Jarvis'));
-      expect(jarvisPrompt, contains('FORMALITY'));
+      expect(jarvisPrompt, contains('HİTAP'));
 
       // Emotional state detection
       final urgentEmotion = personality.detectEmotion('Please hurry, this is an emergency ASAP!');
