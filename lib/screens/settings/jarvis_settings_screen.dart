@@ -29,7 +29,7 @@ import '../../widgets/polyglot_diplomat_dialog.dart';
 import '../security/code_black_screen.dart';
 import 'permissions_screen.dart';
 
-/// Dedicated configuration suite for all Valeria autonomous capabilities:
+/// Dedicated configuration suite for all Jarvis autonomous capabilities:
 /// - Always-On Voice & Speech Synthesis
 /// - Personality & Emotional Intelligence
 /// - Self-Evolving Workflows (Hermes Engine)
@@ -126,7 +126,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           _sectionTitle('📁 Direct Storage & System Telemetry (No UI Taps)'),
           _directToolsCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('👁️ "Valeria Eye" — Multimodal Camera Perception'),
+          _sectionTitle('👁️ "Jarvis Eye" — Multimodal Camera Perception'),
           _jarvisEyeCard(theme),
           const SizedBox(height: 20),
           _sectionTitle('🚀 Stark Superpowers & Cyber Suite'),
@@ -168,7 +168,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
       );
 
   // ---------------------------------------------------------------------------
-  // 0. VALERIA Screen (Visual Style) Card
+  // 0. JARVIS Screen (Visual Style) Card
   // ---------------------------------------------------------------------------
   Widget _screenStyleCard(ThemeData theme) {
     final currentStyle = _settings.jarvisScreenStyle;
@@ -493,7 +493,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               segments: const [
                 ButtonSegment(
                   value: PersonalityArchetype.jarvis,
-                  label: Text('VALERIA', style: TextStyle(fontSize: 11)),
+                  label: Text('JARVIS', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.shield_outlined, size: 16),
                 ),
                 ButtonSegment(
@@ -959,7 +959,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Floats over any browser or app. Glows Cyan on standby, turns Emerald Green when listening to your voice, and transitions to Solar Gold when computing or speaking.\n\nTap "Summarize Screen" from any webpage or article to receive an articulate executive briefing spoken aloud by Valeria',
+              'Floats over any browser or app. Glows Cyan on standby, turns Emerald Green when listening to your voice, and transitions to Solar Gold when computing or speaking.\n\nTap "Summarize Screen" from any webpage or article to receive an articulate executive briefing spoken aloud by Jarvis',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -1079,7 +1079,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   icon: const Icon(Icons.note_add_outlined, size: 14),
                   label: const Text('Şarkı dosyası oluştur', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
-                    const song = 'Electric Horizons by Valeria\nNeon pulses through the titanium frame...';
+                    const song = 'Electric Horizons by Jarvis\nNeon pulses through the titanium frame...';
                     final res = await PhoneStorageService.instance.createFile(
                       fileName: 'song.txt',
                       content: song,
@@ -1103,7 +1103,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   }
 
   // ---------------------------------------------------------------------------
-  // 3b. "Valeria Eye" Multimodal Camera & Optical Perception Card
+  // 3b. "Jarvis Eye" Multimodal Camera & Optical Perception Card
   // ---------------------------------------------------------------------------
   Widget _jarvisEyeCard(ThemeData theme) {
     final vision = VisionPerceptionService.instance;
@@ -1379,7 +1379,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.radar, color: Color(0xFF00E676)),
               title: const Text('Airspace & Satellite Radar'),
-              subtitle: const Text('"Valeria, what\'s flying above me?" — Live ADS-B flights and ISS orbital passes'),
+              subtitle: const Text('"Jarvis, what\'s flying above me?" — Live ADS-B flights and ISS orbital passes'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00E676).withValues(alpha: 0.15),
@@ -1578,7 +1578,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'No macros recorded yet. Tap "Start Recording" or say "Valeria, record macro <name>" to demonstrate an autonomous skill.',
+                  'No macros recorded yet. Tap "Start Recording" or say "Jarvis, record macro <name>" to demonstrate an autonomous skill.',
                   style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
                 ),
               )
@@ -2000,7 +2000,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
-                'Valeria; gece modu, çalışma oturumları, yaklaşan toplantılar ve yapılacaklar hakkında sesli hatırlatma yapar.',
+                'Jarvis; gece modu, çalışma oturumları, yaklaşan toplantılar ve yapılacaklar hakkında sesli hatırlatma yapar.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.jarvisAutoSpeakEnabled,
@@ -2018,7 +2018,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                 ),
                 subtitle: const Text(
-                  'Valeria soru sorduktan sonra ekrana dokunmadan yanıt verebilmeniz için dinleme penceresi açar.',
+                  'Jarvis soru sorduktan sonra ekrana dokunmadan yanıt verebilmeniz için dinleme penceresi açar.',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveVoiceConfirmationEnabled,
@@ -2146,7 +2146,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               ),
               const SizedBox(height: 4),
               const Text(
-                'Valeria’nın sesli konuşmasını ve eller serbest yanıt beklemesini denemek için bir komuta dokunun:',
+                'Jarvis’nın sesli konuşmasını ve eller serbest yanıt beklemesini denemek için bir komuta dokunun:',
                 style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
               const SizedBox(height: 10),
@@ -2161,7 +2161,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('night');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Night Mode auto-speak... Say "Yes" or "No" to Valeria.'),
+                          content: Text('Testing Night Mode auto-speak... Say "Yes" or "No" to Jarvis.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2174,7 +2174,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('study');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Study Protocol prompt... Say "Yes" or "No" to Valeria.'),
+                          content: Text('Testing Study Protocol prompt... Say "Yes" or "No" to Jarvis.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2187,7 +2187,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('meeting');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Meeting Alert... Say "Yes" or "No" to Valeria.'),
+                          content: Text('Testing Meeting Alert... Say "Yes" or "No" to Jarvis.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2200,7 +2200,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('todo');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Tasks Review... Say "Yes" or "No" to Valeria.'),
+                          content: Text('Testing Tasks Review... Say "Yes" or "No" to Jarvis.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
