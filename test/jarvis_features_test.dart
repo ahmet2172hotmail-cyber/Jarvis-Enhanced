@@ -87,7 +87,7 @@ void main() {
       await personality.setHumor(HumorLevel.subtle);
 
       final jarvisPrompt = personality.buildPersonaPrompt('Please help me quickly');
-      expect(jarvisPrompt, contains('ARCHETYPE: You are Valeria'));
+      expect(jarvisPrompt, contains('KİŞİLİK: Sen Jarvis'));
       expect(jarvisPrompt, contains('FORMALITY'));
 
       // Emotional state detection
@@ -115,7 +115,7 @@ void main() {
         title: 'Team Architecture Sync',
         dateTime: DateTime(now.year, now.month, now.day, now.hour, now.minute),
         isReminder: false,
-        description: 'Discuss Valeria neural integration',
+        description: 'Discuss Jarvis neural integration',
       );
 
       expect(calendar.items.any((i) => i.id == item.id), isTrue);
@@ -362,37 +362,37 @@ void main() {
       expect(JarvisService.extractWakeCommand('What are today to new headlines'), isNull);
     });
 
-    test('Accurately detects Valeria wake phrases and extracts user commands', () {
-      // User says: "Hey Valeria what are today to new headlines"
+    test('Accurately detects Jarvis wake phrases and extracts user commands', () {
+      // User says: "Hey Jarvis what are today to new headlines"
       expect(
-        JarvisService.extractWakeCommand('Hey Valeria, what are today to new headlines'),
+        JarvisService.extractWakeCommand('Hey Jarvis, what are today to new headlines'),
         'what are today to new headlines',
       );
       expect(
-        JarvisService.extractWakeCommand('valeria what are today to new headlines'),
+        JarvisService.extractWakeCommand('jarvis what are today to new headlines'),
         'what are today to new headlines',
       );
       expect(
-        JarvisService.extractWakeCommand('Hello Valeria what are today to new headlines?'),
+        JarvisService.extractWakeCommand('Hello Jarvis what are today to new headlines?'),
         'what are today to new headlines',
       );
       expect(
-        JarvisService.extractWakeCommand('what are today to new headlines, Valeria?'),
+        JarvisService.extractWakeCommand('what are today to new headlines, Jarvis?'),
         'what are today to new headlines',
       );
     });
 
     test('Recognizes stand-alone wake greetings', () {
-      expect(JarvisService.extractWakeCommand('Hey Valeria'), '');
-      expect(JarvisService.extractWakeCommand('Hey, Valeria'), '');
-      expect(JarvisService.extractWakeCommand('Valeria!'), '');
-      expect(JarvisService.extractWakeCommand('Hello Valeria'), '');
-      expect(JarvisService.extractWakeCommand('Hello, Valeria!'), '');
-      expect(JarvisService.extractWakeCommand('Ok Valeria'), '');
-      expect(JarvisService.extractWakeCommand('Hi Valeria'), '');
+      expect(JarvisService.extractWakeCommand('Hey Jarvis'), '');
+      expect(JarvisService.extractWakeCommand('Hey, Jarvis'), '');
+      expect(JarvisService.extractWakeCommand('Jarvis!'), '');
+      expect(JarvisService.extractWakeCommand('Hello Jarvis'), '');
+      expect(JarvisService.extractWakeCommand('Hello, Jarvis!'), '');
+      expect(JarvisService.extractWakeCommand('Ok Jarvis'), '');
+      expect(JarvisService.extractWakeCommand('Hi Jarvis'), '');
       expect(JarvisService.extractWakeCommand('Hey Javis'), '');
-      expect(JarvisService.extractWakeCommand('Wake up Valeria'), '');
-      expect(JarvisService.extractWakeCommand('Valeria wake up'), '');
+      expect(JarvisService.extractWakeCommand('Wake up Jarvis'), '');
+      expect(JarvisService.extractWakeCommand('Jarvis wake up'), '');
       expect(JarvisService.extractWakeCommand('Hey service'), '');
       expect(JarvisService.extractWakeCommand('Hey Travis'), '');
       expect(JarvisService.extractWakeCommand('Hey Davis'), '');
@@ -406,7 +406,7 @@ void main() {
       await hermes.resetAll();
 
       expect(hermes.soulMd, contains('SOUL.md'));
-      expect(hermes.soulMd, contains('Valeria'));
+      expect(hermes.soulMd, contains('Jarvis'));
       expect(hermes.userMd, contains('USER.md'));
       expect(hermes.userMd, contains('Operator Profile'));
       expect(hermes.agentMd, contains('AGENT.md'));
@@ -438,7 +438,7 @@ void main() {
 
       // Test reset soul
       await hermes.resetSoul();
-      expect(hermes.soulMd, contains('Valeria Core Identity'));
+      expect(hermes.soulMd, contains('Jarvis Core Identity'));
 
       // Clean up
       await hermes.resetAll();
@@ -482,7 +482,7 @@ void main() {
   });
 
   group('New Advanced Capabilities: Vision, Macro Recorder, Smart Home, Commute', () {
-    test('Valeria Eye Optical Perception synthesizes visual feedback', () async {
+    test('Jarvis Eye Optical Perception synthesizes visual feedback', () async {
       final vision = VisionPerceptionService.instance;
       final mockResult = VisionAnalysisResult(
         description: 'Optical analysis: Printed circuit board with dual LM358 operational amplifiers.',
@@ -567,7 +567,7 @@ void main() {
     });
 
     test('AiService accurately routes new intents via fallback', () {
-      final eyeIntent = JarvisIntent.fallback('Valeria look at this component');
+      final eyeIntent = JarvisIntent.fallback('Jarvis look at this component');
       expect(eyeIntent.type, JarvisIntentType.vision);
 
       final macroIntent = JarvisIntent.fallback('record macro Order Starbucks');
@@ -726,7 +726,7 @@ void main() {
       await CalendarReminderService.instance.addItem(
         title: 'Jack',
         description: 'Meeting with Jack',
-        dateTime: DateTime.now().add(const Duration(hours: 2)),
+        dateTime: DateTime.now(),
         durationMinutes: 30,
         isReminder: false,
       );
@@ -792,7 +792,7 @@ void main() {
       expect(wf.findMatch('explain quantum computing'), isNull);
 
       // Verify legitimate workflow commands still work
-      final study = wf.findMatch('Valeria activate study mode');
+      final study = wf.findMatch('Jarvis activate study mode');
       expect(study, isNotNull);
       expect(study!.id, 'study');
 
@@ -876,7 +876,7 @@ void main() {
       expect(black.isArmed, isFalse);
 
       await black.arm();
-      expect(black.checkVoiceDisarm('stand down valeria'), isTrue);
+      expect(black.checkVoiceDisarm('stand down jarvis'), isTrue);
       expect(black.isArmed, isFalse);
     });
 
@@ -975,7 +975,7 @@ void main() {
         JarvisIntent.fallback('remind me to call Bob at 5pm and draft a message to Alice').type,
         JarvisIntentType.multiTaskDump,
       );
-      expect(JarvisIntent.fallback('Valeria, solve this equation').type, JarvisIntentType.opticalSolver);
+      expect(JarvisIntent.fallback('Jarvis, solve this equation').type, JarvisIntentType.opticalSolver);
       expect(JarvisIntent.fallback('audit my network').type, JarvisIntentType.networkAudit);
     });
 
@@ -987,7 +987,7 @@ void main() {
       solver.activeMode = OpticalSolveMode.auto;
     });
 
-    test('11. Valeria visual screen style can switch between Arc Reactor and Valeria suit', () async {
+    test('11. Jarvis visual screen style can switch between Arc Reactor and Jarvis suit', () async {
       final settings = SettingsService.instance;
       await settings.init();
 
