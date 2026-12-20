@@ -510,7 +510,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Row(
                           children: [
                             const Text(
-                              'J.A.R.V.I.S.',
+                              'JARVIS',
                               style: TextStyle(
                                 fontSize: 16.5,
                                 fontWeight: FontWeight.w900,
@@ -828,7 +828,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Paired Owner Device',
+                          'Eşleştirilmiş sahip cihazı',
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -836,7 +836,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                         ),
                         Text(
-                          'Chat ID: $owner',
+                          'Sohbet kimliği: $owner',
                           style: TextStyle(
                             fontSize: 11.5,
                             color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -888,7 +888,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Status: Unpaired',
+                          'Durum: eşleştirilmedi',
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -896,7 +896,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                         ),
                         Text(
-                          'Send /start or /pair to your bot in Telegram to auto-pair, or enter Chat IDs above.',
+                          'Otomatik eşleştirme için Telegram botunuza /start veya /pair gönderin ya da yukarıya sohbet kimliklerini girin.',
                           style: TextStyle(
                             fontSize: 11,
                             color: Theme.of(context).colorScheme.onSurfaceVariant,
