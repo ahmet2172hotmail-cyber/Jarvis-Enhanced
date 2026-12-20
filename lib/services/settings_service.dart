@@ -78,11 +78,11 @@ class SettingsService extends ChangeNotifier {
       model: 'meta/llama-3.3-70b-instruct',
     ),
     'ollama': (
-      label: 'Ollama (local)',
+      label: 'Ollama (yerel)',
       baseUrl: 'http://127.0.0.1:11434/v1',
       model: 'llama3.2',
     ),
-    'custom': (label: 'Custom (OpenAI-compatible)', baseUrl: '', model: ''),
+    'custom': (label: 'Özel (OpenAI uyumlu)', baseUrl: '', model: ''),
   };
 
   String get provider => _prefs?.getString('ai_provider') ?? 'gemini';
