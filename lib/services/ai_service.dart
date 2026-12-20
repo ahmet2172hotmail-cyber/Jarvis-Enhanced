@@ -1292,7 +1292,7 @@ The user is viewing an article or screen on their device and requested an execut
     final body = jsonEncode({
       'model': settings.model,
       'messages': messages,
-      'max_tokens': settings.maxTokens,
+      'max_tokens': settings.provider == 'gemini' ? settings.maxTokens.clamp(256, 1024) : settings.maxTokens,
       'temperature': settings.temperature,
       'stream': false,
     });
