@@ -343,6 +343,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   // ---------------------------------------------------------------------------
   Widget _voiceCard(ThemeData theme) {
     final neuralVoiceOptions = [
+      ('tr-TR-AhmetNeural', 'Ahmet (Türkçe erkek sesi)', 'Doğal ve akıcı Türkçe konuşma'),
+      ('tr-TR-EmelNeural', 'Emel (Türkçe kadın sesi)', 'Doğal ve anlaşılır Türkçe konuşma'),
       ('en-GB-RyanNeural', 'Ryan (İngilizce ses)', 'Sıcak, akıcı ve doğal ses'),
       ('en-GB-ThomasNeural', 'Thomas (İngilizce sohbet sesi)', 'Doğal ve akıcı konuşma'),
       ('en-US-GuyNeural', 'Guy (Amerikan stüdyo sesi)', 'Net ve güven veren ton'),
@@ -2057,11 +2059,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  '📚 Study & Focus Protocol Prompt',
+                  '📚 Çalışma ve odaklanma hatırlatması',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Asks to engage Study Protocol and silence distractions during afternoon focus sessions (2:00 PM – 4:30 PM)',
+                  'Öğleden sonra odaklanma saatlerinde çalışma modunu açmayı ve dikkat dağıtıcıları susturmayı önerir (14:00–16:30).',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveStudyPrompt,
