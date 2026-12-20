@@ -1162,7 +1162,7 @@ DOĞAL TÜRKÇE SESLİ YANIT KURALLARI:
     final messages = <Map<String, String>>[
       {'role': 'system', 'content': systemPrompt},
       ...history,
-      {'role': 'user', 'content': 'Please answer based on the retrieved information.'},
+      {'role': 'user', 'content': 'Lütfen bulunan bilgilere dayanarak Türkçe yanıt ver.'},
     ];
 
     try {
@@ -1183,7 +1183,7 @@ DOĞAL TÜRKÇE SESLİ YANIT KURALLARI:
     final settings = SettingsService.instance;
     final systemPrompt = '''
 Sen Jarvis'sin; Türkçe konuşan kişisel yapay zekâ asistanısın. Verilen görseli dikkatle incele ve yanıtını daima Türkçe oluştur.
-1. Identify physical objects, devices, circuits, documents, receipts, warning lights, text, or errors.
+1. Nesneleri, cihazları, devreleri, belgeleri, fişleri, uyarı ışıklarını, yazıları ve hataları belirle.
 2. Bulgularını 2-3 kısa, anlaşılır ve doğal Türkçe cümleyle açıkla.
 3. Kullanıcıya doğal ve saygılı hitap et; kullanıcıyı Abuzar varsayma.
 4. İngilizce kullanma. Sesli okunmaya uygun, temiz Türkçe üret; markdown ve madde işaretleri kullanma.
