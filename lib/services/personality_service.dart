@@ -636,7 +636,7 @@ class PersonalityService extends ChangeNotifier {
     }
 
     final operatorName = getOperatorName();
-    final salutation = operatorName.isNotEmpty ? '$timeGreeting $operatorName' : '$timeGreeting, sir';
+    final salutation = operatorName.isNotEmpty ? '$timeGreeting $operatorName' : '$timeGreeting, efendim';
 
     const weekdays = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
     const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -658,7 +658,7 @@ class PersonalityService extends ChangeNotifier {
 
       if (meetings.isNotEmpty) {
         final topMeeting = meetings.first;
-        final mTime = DateFormat('h:mm a').format(topMeeting.dateTime);
+        final mTime = DateFormat('HH:mm').format(topMeeting.dateTime);
         final title = topMeeting.title.trim();
         if (meetings.length == 1) {
           parts.add('Bugün saat $mTime için $title toplantınız var.');
@@ -667,7 +667,7 @@ class PersonalityService extends ChangeNotifier {
         }
       } else if (calendarItems.isNotEmpty) {
         final topEvent = calendarItems.first;
-        final eTime = DateFormat('h:mm a').format(topEvent.dateTime);
+        final eTime = DateFormat('HH:mm').format(topEvent.dateTime);
         parts.add('Bugün saat $eTime için "${topEvent.title}" etkinliğiniz var.');
       }
     } catch (_) {}
@@ -679,7 +679,7 @@ class PersonalityService extends ChangeNotifier {
 
       if (pendingTodos.isNotEmpty) {
         final count = pendingTodos.length;
-        final topTasks = pendingTodos.take(2).map((t) => t.title).join(' and ');
+        final topTasks = pendingTodos.take(2).map((t) => t.title).join(' ve ');
         if (count == 1) {
           parts.add('Yapılacaklar listenizde bir görev kaldı: $topTasks.');
         } else {
