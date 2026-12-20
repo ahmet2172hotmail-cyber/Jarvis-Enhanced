@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Valeria (PrivateAgent)
+# ⚡ Jarvis (PrivateAgent)
 
 ### **Autonomous, Self-Evolving On-Device AI Assistant & Android UI Automation Agent**
 *Architected and Engineered with Precision by **Abuzar***
@@ -27,9 +27,9 @@
 
 ## 🌟 System Overview
 
-**Valeria** (PrivateAgent) is an autonomous, on-device AI assistant, system automation framework, and cybernetic operating HUD for Android, architected and built by **Abuzar**. 
+**Jarvis** (PrivateAgent) is an autonomous, on-device AI assistant, system automation framework, and cybernetic operating HUD for Android, architected and built by **Abuzar**. 
 
-Unlike conventional voice assistants that merely return web searches or canned voice responses, Valeria acts as a true autonomous operator on your smartphone. By coupling on-device accessibility inspection, native sensor hardware access, multimodal machine vision, and OpenAI-compatible LLM backends (cloud or 100% offline via Ollama), Valeria can:
+Unlike conventional voice assistants that merely return web searches or canned voice responses, Jarvis acts as a true autonomous operator on your smartphone. By coupling on-device accessibility inspection, native sensor hardware access, multimodal machine vision, and OpenAI-compatible LLM backends (cloud or 100% offline via Ollama), Jarvis can:
 
 - **Operate Any Application Hands-Free**: Read screen hierarchies, synthesize user intentions, and execute multi-step touch interactions (tap, type, scroll, swipe) autonomously.
 - **Project Dual Cinematic 3D Holograms**: Render an interactive gyroscopic Arc Reactor consciousness core or a translucent 3D Iron Man hologram suit bust with dynamic audio-reactive aura colors.
@@ -50,19 +50,19 @@ Release **v1.1.0** introduces **The Autonomous Triad** upgrade:
 
 2. 🎙️ **Always-On Hands-Free Continuous Listening**:
    - **Live HUD Receptor Toggle**: Directly switch between Always-On continuous listening and Standby mode right from the HUD action dock with a glowing status ring.
-   - **Ambient Noise Filtering**: Uses acoustic RMS silence boundary detection and low-power passive listening for wake words (`"Hey Valeria"`, `"Valeria"`, `"Hello Valeria"`).
+   - **Ambient Noise Filtering**: Uses acoustic RMS silence boundary detection and low-power passive listening for wake words (`"Hey Jarvis"`, `"Jarvis"`, `"Hello Jarvis"`).
    - **Conversational Continuation Window**: Automatically keeps audio receptors open for 7.5 seconds after speaking for frictionless follow-up queries without repeating the wake word.
    - **Full Voice Control**: Hands-free voice toggles anytime with *"Always on"*, *"Hands free"*, or *"Turn off always on"*.
 
 3. 🧬 **Hermes Self-Evolution Engine**:
    - **Tri-Partite Context Architecture**: Synthesizes and maintains `SOUL.md` (Constitution & Identity), `USER.md` (Operator Habits & Facts), and `AGENT.md` (Protocols & Tool Capabilities).
-   - **Voice-Triggered Evolution**: Say *"Hey Valeria, self evolve"*, *"Evolve context"*, or *"Update your memory"* to immediately synthesize new user facts and active device workflows.
+   - **Voice-Triggered Evolution**: Say *"Hey Jarvis, self evolve"*, *"Evolve context"*, or *"Update your memory"* to immediately synthesize new user facts and active device workflows.
    - **Live Memory-to-Soul Hook**: Automatically synchronizes whenever new facts or preferences are extracted from conversations.
    - **HUD One-Tap Action**: One-tap "SELF EVOLVE" pod in the 3D Hologram HUD with immediate vocal status briefing.
 
 ---
 
-The following architecture diagram illustrates how Valeria coordinates Flutter UI, native Android platform channels, hardware sensors, accessibility services, and local/cloud LLMs:
+The following architecture diagram illustrates how Jarvis coordinates Flutter UI, native Android platform channels, hardware sensors, accessibility services, and local/cloud LLMs:
 
 ```mermaid
 flowchart TD
@@ -73,7 +73,7 @@ flowchart TD
         Modals["Stark Dialogs\n(Radar / Optical / Air Gestures / Code Black)"]
     end
 
-    subgraph CoreEngine ["Valeria Core Intelligence Layer"]
+    subgraph CoreEngine ["Jarvis Core Intelligence Layer"]
         JarvisService["JarvisService Controller"]
         AiService["AiService & Intent Router"]
         TaskExecutor["TaskExecutor\n(Observe-Think-Act Engine)"]
@@ -117,13 +117,13 @@ flowchart TD
 
 ## 🔮 Dual Holographic Visual Screens
 
-Valeria features two switchable, cinema-grade visual HUD engines. Users can toggle between them in **Settings > VALERIA Screen Mode** or directly from the live HUD switcher pill:
+Jarvis features two switchable, cinema-grade visual HUD engines. Users can toggle between them in **Settings > JARVIS Screen Mode** or directly from the live HUD switcher pill:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        CINEMATIC HUD PROJECTIONS                       │
 ├──────────────────────────────────┬─────────────────────────────────────┤
-│ ⚡ Arc Reactor Core (Default)    │ 🤖 Valeria Hologram Suit Bust        │
+│ ⚡ Arc Reactor Core (Default)    │ 🤖 Jarvis Hologram Suit Bust        │
 │ • 3D spherical consciousness core│ • Translucent cybernetic avatar     │
 │ • Gyroscopic armillary rings     │ • Elliptical emitter pedestal       │
 │ • Triple-ring orbital rotation   │ • Horizontal raster scanlines       │
@@ -149,21 +149,21 @@ Both HUD modes continuously monitor acoustic volume and processing phases, smoot
 
 ```
                ┌────────────────────────────────────────────────────────┐
-               │                        Valeria                    │
+               │                        Jarvis                    │
                └────────────────────────────────────────────────────────┘
                                            │
          ┌─────────────────────────────────┼────────────────────────────────┐
          ▼                                 ▼                                ▼
 ┌───────────────────────┐       ┌───────────────────────┐       ┌───────────────────────┐
-│     Valeria      │       │      Agent Mode       │       │       Chat Mode       │
+│     Jarvis      │       │      Agent Mode       │       │       Chat Mode       │
 │  Hands-Free Voice HUD │       │  Observe-Think-Act    │       │  Real-Time Streaming  │
 │  3D Hologram Core     │       │  Full UI Automation   │       │  Typewriter Markdown  │
 │  Air Gestures & Radar │       │  Macro Skill Memory   │       │  Zero Device Actions  │
 └───────────────────────┘       └───────────────────────┘       └───────────────────────┘
 ```
 
-### 1. ⚡ Valeria Mode (Hands-Free Voice & Cyber HUD)
-- **Wake Word Listening**: Responds instantly to *"Hey Valeria"*, *"Valeria"*, *"Hello Valeria"*, or *"OK Valeria"*.
+### 1. ⚡ Jarvis Mode (Hands-Free Voice & Cyber HUD)
+- **Wake Word Listening**: Responds instantly to *"Hey Jarvis"*, *"Jarvis"*, *"Hello Jarvis"*, or *"OK Jarvis"*.
 - **Continuous Desk Assistant**: Keep your phone on your desk or wireless dock; issue commands fluidly without pressing a button.
 - **Acoustic Focus Protection**: Intelligently suspends voice recognition when playing music or videos, preventing media audio from interrupting itself.
 
@@ -181,7 +181,7 @@ Both HUD modes continuously monitor acoustic volume and processing phases, smoot
 
 ## 🚀 The 9 Stark Superpowers Suite
 
-Valeria is armed with an elite arsenal of 9 specialized cybernetic superpower capabilities built directly on top of Android hardware:
+Jarvis is armed with an elite arsenal of 9 specialized cybernetic superpower capabilities built directly on top of Android hardware:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -251,9 +251,9 @@ Scan the skies directly above your physical location.
   > *"Airspace radar sweep complete, sir. 3 aircraft identified within our regional sector. Closest traffic is Flight Emirates EK203 at 36,000 feet heading East at 520 knots. The International Space Station is currently 2,840 kilometers away."*
 
 ### 7. 🧠 "Chaotic Brain Dump" Multi-Task Decoupler
-Speak 4 or 5 disparate tasks in a single breath; Valeria decouples and executes them in parallel.
+Speak 4 or 5 disparate tasks in a single breath; Jarvis decouples and executes them in parallel.
 - **Input Example**:
-  > *"Valeria, remind me to call Jack at 4pm, draft a WhatsApp to Sarah saying I'll be 15 minutes late, calculate 25 percent tip on 140 dollars, and add milk and eggs to my grocery list."*
+  > *"Jarvis, remind me to call Jack at 4pm, draft a WhatsApp to Sarah saying I'll be 15 minutes late, calculate 25 percent tip on 140 dollars, and add milk and eggs to my grocery list."*
 - **Concurrent Dispatch**:
   1. `CalendarReminderService.addItem("Call Jack", 16:00)`
   2. `MessageDraftingService.prepareDraft("Sarah", "whatsapp", "I'll be 15 minutes late")`
@@ -283,9 +283,9 @@ Full cyber defense and IoT reconnaissance sweep on your local Wi-Fi network.
 
 ### 🚨 Sentry Mode (Anti-Theft Watchdog)
 Transform your phone into an armed security station when you step away from your desk:
-1. **Arming**: Say *"Valeria, activate sentry protocol"* or tap the Sentry switch.
+1. **Arming**: Say *"Jarvis, activate sentry protocol"* or tap the Sentry switch.
 2. **Motion Detection**: Employs continuous accelerometer monitoring via native Kotlin sensor listeners.
-3. **Silent Capture**: The instant the phone is moved or picked up, Valeria silently captures a front-camera snapshot of the intruder via the Camera2 API.
+3. **Silent Capture**: The instant the phone is moved or picked up, Jarvis silently captures a front-camera snapshot of the intruder via the Camera2 API.
 4. **Vocal Deterrence**: Booms a loud, commanding security alert through the speakers:
    > *"Security violation detected. Spatial coordinates and facial telemetry logged and dispatched."*
 5. **Telegram Dispatch**: Automatically uploads the intruder's photo, breach timestamp, and coordinates to your private Telegram chat.
@@ -297,13 +297,13 @@ Full remote control of your smartphone from any other device running Telegram:
   - `/status`: Checks device battery, active task, and accessibility status.
   - `/screenshot`: Captures current phone screen and transmits high-res PNG back to Telegram.
   - `/cancel` or `/stop`: Terminates any running automation task immediately.
-  - `<Any Task Prose>`: Type *"Open Uber and check price to airport"* — Valeria executes the task on your phone and sends back the final screenshot!
+  - `<Any Task Prose>`: Type *"Open Uber and check price to airport"* — Jarvis executes the task on your phone and sends back the final screenshot!
 
 ---
 
 ## 🧬 Hermes Self-Evolution Architecture
 
-Valeria incorporates the **Hermes Tri-Partite Context Architecture**, allowing the assistant to learn, adapt, and evolve its operating rules over time:
+Jarvis incorporates the **Hermes Tri-Partite Context Architecture**, allowing the assistant to learn, adapt, and evolve its operating rules over time:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -328,12 +328,12 @@ Record manual screen workflows and codify them into permanent, self-executable s
 
 ## 🎙️ Studio Neural Voice & Audio Engine
 
-Valeria bypasses standard robotic Android TTS engines by integrating **Microsoft Studio Neural Voices** through a low-latency Edge-TTS pipeline:
+Jarvis bypasses standard robotic Android TTS engines by integrating **Microsoft Studio Neural Voices** through a low-latency Edge-TTS pipeline:
 
 - **Zero API Keys Required**: Streams high-fidelity MP3 neural audio directly without requiring an Azure subscription.
 - **Intelligent Local Caching**: MD5-hashes spoken responses to disk; recurring phrases speak instantaneously with zero bandwidth usage.
 - **Voice Preset Catalog**:
-  - **`en-GB-RyanNeural`** *(Default)*: Authentic Paul Bettany British VALERIA style — warm, articulate, and poised.
+  - **`en-GB-RyanNeural`** *(Default)*: Authentic Paul Bettany British JARVIS style — warm, articulate, and poised.
   - **`en-IE-EmilyNeural`**: Authentic F.R.I.D.A.Y. — charming, crisp Irish female cadence.
   - **`en-GB-ThomasNeural`**: Natural UK conversational tone.
   - **`en-US-GuyNeural`**: Polished, authoritative US broadcaster tone.
@@ -344,7 +344,7 @@ Valeria bypasses standard robotic Android TTS engines by integrating **Microsoft
 
 ## 🌐 Supported AI Providers & Vision Models
 
-Valeria is provider-agnostic and connects to any OpenAI-compatible API endpoint:
+Jarvis is provider-agnostic and connects to any OpenAI-compatible API endpoint:
 
 | Provider | Preset Base URL | Recommended Models | Modality |
 |---|---|---|---|
@@ -365,11 +365,11 @@ Inspect device performance metrics natively in real-time without leaving your co
 - **RAM**: Active memory usage ($MB$) and free buffer capacity.
 - **Storage**: Total internal ROM ($GB$), available space, and filesystem health.
 - **Thermals & Battery**: Core battery temperature in $^\circ C$, capacity percentage, and charging state.
-- **Voice Query**: *"Valeria, system diagnostics"* or *"How much RAM is free?"*
+- **Voice Query**: *"Jarvis, system diagnostics"* or *"How much RAM is free?"*
 
 ### 📁 Direct Phone Storage File Manager
 Create, read, append, and delete files directly in public phone directories (`Download`, `Documents`, `Pictures`, `DCIM`):
-- **Voice Command**: *"Valeria, save notes from my meeting to a file called notes.txt in Downloads"*
+- **Voice Command**: *"Jarvis, save notes from my meeting to a file called notes.txt in Downloads"*
 - **Media Scanner**: Automatically broadcasts `ACTION_MEDIA_SCANNER_SCAN_FILE` to make created files instantly visible in Android file managers.
 
 ### 🏠 Smart Home IoT Integration (Home Assistant)
@@ -386,13 +386,13 @@ Control smart lights, relays, switches, and scenes over your local Wi-Fi:
 | **Air Gestures** | *"Activate air gestures"*, *"Turn off air gestures"* | Arms/disarms optical proximity sensor for mid-air track skipping, pausing, and screenshots |
 | **Arc Reactor** | *"Charging telemetry"*, *"Arc reactor status"* | Speaks electrical wattage, core voltage, temperature, and launches the Arc Reactor HUD |
 | **Translator** | *"Translate between English and Spanish"*, *"Translate 'where is the station' to French"* | Engages two-way Polyglot Diplomat interpreter with native vocal output |
-| **Code Black** | *"Valeria, activate Code Black"*, *"Initiate lockdown protocol"* | Simulates critical kernel panic screen; unlock via 4-tap top-right corner or *"override alpha"* |
+| **Code Black** | *"Jarvis, activate Code Black"*, *"Initiate lockdown protocol"* | Simulates critical kernel panic screen; unlock via 4-tap top-right corner or *"override alpha"* |
 | **Floating Co-Pilot** | *"Activate floating copilot"*, *"Dismiss floating assistant"* | Launches floating Arc Reactor bubble assistant over active apps with screen triage |
 | **Airspace Radar** | *"What's flying above me?"*, *"Scan airspace"*, *"Where is the ISS?"* | Sweeps local airspace for flights and ISS orbital passes with altitude, speed, and heading |
 | **Brain Dump** | *"Remind me to call Jack at 4pm and draft a WhatsApp to Sarah saying I am late"* | Decouples chaotic stream-of-consciousness dump into parallel executions |
-| **Optical Solver** | *"Valeria, solve this"*, *"Inspect this error"*, *"Split this bill"* | Point camera to solve math equations, debug stack traces, and calculate split receipts |
+| **Optical Solver** | *"Jarvis, solve this"*, *"Inspect this error"*, *"Split this bill"* | Point camera to solve math equations, debug stack traces, and calculate split receipts |
 | **Network Audit** | *"Audit my network"*, *"Who is on my Wi-Fi?"*, *"Check network security"* | Scans subnet, identifies connected device MACs/vendors, and audits open ports & IP cameras |
-| **Sentry Mode** | *"Valeria, activate sentry protocol"*, *"Disarm sentry"* | Accelerometer motion anti-theft watchdog with silent intruder camera capture & Telegram dispatch |
+| **Sentry Mode** | *"Jarvis, activate sentry protocol"*, *"Disarm sentry"* | Accelerometer motion anti-theft watchdog with silent intruder camera capture & Telegram dispatch |
 | **Hardware Specs** | *"System specs"*, *"How much RAM do I have?"*, *"Free storage space"* | Speaks device model, manufacturer, RAM, ROM, and thermals without opening settings |
 | **Smart Home** | *"Turn on the living room light"*, *"Dim lights to 20%"*, *"Night mode"* | Controls Home Assistant lights, relays, and scenes over local LAN |
 | **Commute** | *"How is traffic to work?"*, *"When should I leave for my meeting?"* | Checks OSRM route, evaluates rush hour delay, and alerts departure time |
@@ -406,7 +406,7 @@ Control smart lights, relays, switches, and scenes over your local Wi-Fi:
 
 ## 🔐 Android Permissions & Setup Guide
 
-Valeria provides a dedicated **Permissions Hub** in **Settings > App Permissions** that audits and requests all required permissions:
+Jarvis provides a dedicated **Permissions Hub** in **Settings > App Permissions** that audits and requests all required permissions:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -426,7 +426,7 @@ Valeria provides a dedicated **Permissions Hub** in **Settings > App Permissions
 ```
 
 > [!TIP]
-> **Battery Optimization Exemption**: For seamless hands-free wake word recognition while your screen is off, grant **"Unrestricted Battery Usage"** to Valeria in Android Settings.
+> **Battery Optimization Exemption**: For seamless hands-free wake word recognition while your screen is off, grant **"Unrestricted Battery Usage"** to Jarvis in Android Settings.
 
 ---
 
@@ -473,7 +473,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 ## 📂 Codebase Architecture & Directory Map
 
 ```
-Valeria/
+Jarvis/
 ├── android/                                    # Native Android host layer
 │   └── app/src/main/
 │       ├── AndroidManifest.xml                 # Services, receivers & permission manifest
@@ -482,7 +482,7 @@ Valeria/
 │           ├── AgentAccessibilityService.kt    # Screen hierarchy dump & UI touch injection
 │           └── InboxNotificationListenerService.kt # Email & SMS listener
 ├── assets/
-│   ├── icon/                                   # Arc Reactor & Valeria obsidian logos
+│   ├── icon/                                   # Arc Reactor & Jarvis obsidian logos
 │   └── images/                                 # 3D Hologram assets (Arc core, suit avatars)
 ├── lib/
 │   ├── main.dart                               # App entry point, services & overlay isolate
@@ -494,7 +494,7 @@ Valeria/
 │   │   ├── home/home_screen.dart               # Mode switcher & primary container
 │   │   ├── onboarding/onboarding_screen.dart   # Interactive feature walkthrough
 │   │   ├── security/code_black_screen.dart     # Deceptive kernel panic lockout UI
-│   │   └── settings/                           # Valeria settings & permissions hub
+│   │   └── settings/                           # Jarvis settings & permissions hub
 │   ├── services/                               # 40+ modular business logic services
 │   │   ├── ai_service.dart                     # LLM integration, vision & intent routing
 │   │   ├── jarvis_service.dart                 # Master conversational & hands-free coordinator
@@ -520,7 +520,7 @@ Valeria/
 ### 1. Hands-Free Speech Recognition on Motorola / Android 12+
 - **Symptom**: `InterruptedIOException` in `PipedOutputStream`.
 - **Cause**: Android 12+ on some devices delegates `createOnDeviceSpeechRecognizer` to buggy OEM speech recognizers.
-- **Solution**: Valeria explicitly routes through Google's robust Speech Services via `SpeechRecognizer.createSpeechRecognizer(this)`. Ensure the Google app has microphone permissions.
+- **Solution**: Jarvis explicitly routes through Google's robust Speech Services via `SpeechRecognizer.createSpeechRecognizer(this)`. Ensure the Google app has microphone permissions.
 
 ### 2. Floating Overlay Doesn't Render
 - **Solution**: Navigate to **Settings > App Permissions > Floating Overlay** and ensure "Appear on top" permission is toggled ON.
@@ -536,4 +536,4 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 Architected, designed, and engineered by **Abuzar**. All rights reserved.
 
-*Built for privacy enthusiasts, power users, and anyone who ever dreamed of carrying a genuine, autonomous Valeria in their pocket.*
+*Built for privacy enthusiasts, power users, and anyone who ever dreamed of carrying a genuine, autonomous Jarvis in their pocket.*
